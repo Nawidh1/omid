@@ -1,0 +1,33 @@
+﻿# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# PHP
+vendor/
+composer.phar
+composer.lock
+
+# Logs & cache
+*.log
+*.cache
+cache/
+storage/
+session/
+
+# Env/config
+.env
+.env.*
+.phpunit.result.cache
+
+# Node (if any)
+node_modules/
+
+# Misc
+*.bak
+*.tmp
+*~
