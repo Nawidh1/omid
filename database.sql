@@ -2,18 +2,35 @@
 CREATE DATABASE IF NOT EXISTS kapsalon_db;
 USE kapsalon_db;
 
--- Create the reservations table
-CREATE TABLE IF NOT EXISTS reservations (
+DROP TABLE IF EXISTS reservations;
+DROP TABLE IF EXISTS time_slots;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS user_sessions;
+
+CREATE TABLE reservations (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL,
     phone VARCHAR(20) NOT NULL,
     service VARCHAR(50) NOT NULL,
-    appointment_date DATE NOT NULL,
-    appointment_time TIME NOT NULL,
+    date DATE NOT NULL,
+    time TIME NOT NULL,
+    notes TEXT,
+    status ENUM('pending', 'confirmed', 'cancelled') DEFAULT 'pending',
+    cancellation_reason TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    status ENUM('pending', 'confirmed', 'cancelled') DEFAULT 'pending'
-);
+    UNIQUE KEY unique_datetime (date, time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE time_slots (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    date DATE NOT NULL,
+    time TIME NOT NULL,
+    is_booked BOOLEAN DEFAULT 0,
+    reservation_id INT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_datetime (date, time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci; 
 
 -- Create the services table
 CREATE TABLE IF NOT EXISTS services (
@@ -37,38 +54,11 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Create the staff table
-CREATE TABLE IF NOT EXISTS staff (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL,
-    phone VARCHAR(20),
-    role VARCHAR(50) NOT NULL,
-    bio TEXT,
-    image_url VARCHAR(255),
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+-- Staff table removed - owner works alone
+-- Drop existing staff tables if they exist
+DROP TABLE IF EXISTS working_hours;
+DROP TABLE IF EXISTS staff;
 
--- Create the working_hours table
-CREATE TABLE IF NOT EXISTS working_hours (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    staff_id INT,
-    day_of_week TINYINT NOT NULL, -- 1 = Monday, 7 = Sunday
-    start_time TIME NOT NULL,
-    end_time TIME NOT NULL,
-    FOREIGN KEY (staff_id) REFERENCES staff(id) ON DELETE CASCADE
-);
-
--- Create the users table for admin panel
-CREATE TABLE IF NOT EXISTS users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    role ENUM('admin', 'staff') NOT NULL,
-    last_login TIMESTAMP NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
 
 -- Insert sample services
 INSERT INTO services (name, description, price, duration, image_url) VALUES
@@ -77,39 +67,60 @@ INSERT INTO services (name, description, price, duration, image_url) VALUES
 ('Hair Styling', 'Professional styling for any occasion', 40.00, 45, 'images/styling.jpg'),
 ('Hair Treatment', 'Revitalizing treatments for healthy, beautiful hair', 45.00, 60, 'images/treatment.jpg');
 
--- Insert sample staff members
-INSERT INTO staff (name, email, phone, role, bio, image_url) VALUES
-('John Smith', 'john@kapsalon.nl', '+31612345678', 'Senior Stylist', 'Over 10 years of experience in hair styling and coloring', 'images/staff/john.jpg'),
-('Emma Davis', 'emma@kapsalon.nl', '+31623456789', 'Color Specialist', 'Specialized in modern coloring techniques and trends', 'images/staff/emma.jpg'),
-('Michael Brown', 'michael@kapsalon.nl', '+31634567890', 'Junior Stylist', 'Passionate about creating unique styles for clients', 'images/staff/michael.jpg');
+-- Staff data removed - owner works alone
 
--- Insert working hours for staff
-INSERT INTO working_hours (staff_id, day_of_week, start_time, end_time) VALUES
-(1, 1, '09:00', '18:00'), -- Monday for John
-(1, 2, '09:00', '18:00'), -- Tuesday for John
-(1, 3, '09:00', '18:00'), -- Wednesday for John
-(1, 4, '09:00', '18:00'), -- Thursday for John
-(1, 5, '09:00', '18:00'), -- Friday for John
-(1, 6, '09:00', '17:00'), -- Saturday for John
-(2, 1, '09:00', '18:00'), -- Monday for Emma
-(2, 2, '09:00', '18:00'), -- Tuesday for Emma
-(2, 3, '09:00', '18:00'), -- Wednesday for Emma
-(2, 4, '09:00', '18:00'), -- Thursday for Emma
-(2, 5, '09:00', '18:00'), -- Friday for Emma
-(2, 6, '09:00', '17:00'), -- Saturday for Emma
-(3, 1, '09:00', '18:00'), -- Monday for Michael
-(3, 2, '09:00', '18:00'), -- Tuesday for Michael
-(3, 3, '09:00', '18:00'), -- Wednesday for Michael
-(3, 4, '09:00', '18:00'), -- Thursday for Michael
-(3, 5, '09:00', '18:00'), -- Friday for Michael
-(3, 6, '09:00', '17:00'); -- Saturday for Michael
 
--- Create admin user
-INSERT INTO users (username, password, email, role) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin@kapsalon.nl', 'admin'); -- Password: password
+-- Create indexes for better performance (if they don't exist)
+CREATE INDEX IF NOT EXISTS idx_reservations_date ON reservations(date);
+CREATE INDEX IF NOT EXISTS idx_reservations_status ON reservations(status);
+CREATE INDEX IF NOT EXISTS idx_contact_messages_status ON contact_messages(status);
+-- Staff indexes removed - owner works alone 
 
--- Create indexes for better performance
-CREATE INDEX idx_reservations_date ON reservations(appointment_date);
-CREATE INDEX idx_reservations_status ON reservations(status);
-CREATE INDEX idx_contact_messages_status ON contact_messages(status);
-CREATE INDEX idx_working_hours_staff ON working_hours(staff_id, day_of_week); 
+-- Vouchers table for one-time voucher codes
+CREATE TABLE IF NOT EXISTS vouchers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL,
+    code VARCHAR(32) NOT NULL UNIQUE,
+    issued_for_count INT NOT NULL, -- e.g., 5, 10, 15
+    issued_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    redeemed_at TIMESTAMP NULL,
+    redeemed_reservation_id INT NULL,
+    INDEX idx_vouchers_email (email),
+    INDEX idx_vouchers_redeemed (redeemed_at)
+);
+
+-- Users table for login system
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    phone VARCHAR(20),
+    role ENUM('admin', 'customer') DEFAULT 'customer',
+    is_active BOOLEAN DEFAULT 1,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_users_email (email),
+    INDEX idx_users_role (role)
+);
+
+-- Insert default admin user (password: admin123)
+INSERT INTO users (email, password, first_name, last_name, role) VALUES
+('admin@kapsalon.nl', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin', 'User', 'admin');
+
+-- Update existing vouchers table to support loyalty system
+ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS user_id INT NULL AFTER id;
+ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS discount_percentage DECIMAL(5,2) DEFAULT 100.00 AFTER code;
+ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS minimum_amount DECIMAL(10,2) DEFAULT 0.00 AFTER discount_percentage;
+ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP NULL AFTER issued_at;
+ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT 1 AFTER expires_at;
+
+-- Add foreign key constraint if it doesn't exist
+ALTER TABLE vouchers ADD CONSTRAINT IF NOT EXISTS fk_vouchers_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE vouchers ADD INDEX IF NOT EXISTS idx_vouchers_user_id (user_id);
+
+-- Update reservations table to link with users
+ALTER TABLE reservations ADD COLUMN IF NOT EXISTS user_id INT NULL AFTER id;
+ALTER TABLE reservations ADD CONSTRAINT IF NOT EXISTS fk_reservations_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
+ALTER TABLE reservations ADD INDEX IF NOT EXISTS idx_reservations_user_id (user_id);

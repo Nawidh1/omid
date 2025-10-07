@@ -19,6 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $date = $_POST['date'] ?? '';
     $time = $_POST['time'] ?? '';
     $notes = $_POST['notes'] ?? '';
+    $voucherCodeInput = trim($_POST['voucher_code'] ?? '');
     
     // Validate inputs
     if (empty($name) || empty($email) || empty($phone) || empty($service) || empty($date) || empty($time)) {
@@ -36,10 +37,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Start transaction
         $pdo->beginTransaction();
         
+        // Check if user is logged in to link reservation
+        $user_id = null;
+        if (isset($_SESSION['user_id'])) {
+            $user_id = $_SESSION['user_id'];
+        }
+        
         // Insert reservation
-        $stmt = $pdo->prepare("INSERT INTO reservations (name, email, phone, service, date, time, notes) 
-                              VALUES (?, ?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$name, $email, $phone, $service, $date, $time, $notes]);
+        $stmt = $pdo->prepare("INSERT INTO reservations (user_id, name, email, phone, service, date, time, notes) 
+                               VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([$user_id, $name, $email, $phone, $service, $date, $time, $notes]);
         $reservation_id = $pdo->lastInsertId();
         
         // Book the time slot without starting a new transaction
@@ -54,14 +61,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->isSMTP();
         $mail->Host = SMTP_HOST;
         $mail->SMTPAuth = true;
-        $mail->Username = SMTP_USER;
-        $mail->Password = SMTP_PASS;
+        $mail->Username = SMTP_USERNAME;
+        $mail->Password = SMTP_PASSWORD;
         $mail->SMTPSecure = SMTP_SECURE;
         $mail->Port = SMTP_PORT;
         $mail->CharSet = 'UTF-8';
 
         // Recipients
-        $mail->setFrom(SMTP_USER, SMTP_FROM_NAME);
+        $mail->setFrom(SMTP_USERNAME, SMTP_FROM_NAME);
         $mail->addAddress($email, $name); // Send to customer
         $mail->addAddress(ADMIN_EMAIL, 'Admin'); // Send to admin
 
@@ -69,47 +76,155 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->isHTML(true);
         $mail->Subject = "✨ Reservation Confirmation - " . date('F j, Y', strtotime($date));
 
-        // Email body with modern styling
+        // Email body with completely new modern design
         $mail->Body = "
-        <div style='font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 40px 20px;'>
-            <div style='background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);'>
-                <!-- Enhanced Header -->
-                <div style='text-align: center; margin-bottom: 40px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); padding: 30px; border-radius: 15px;'>
-                    <div style='font-size: 48px; margin-bottom: 15px;'>✨</div>
-                    <h1 style='color: #0f172a; margin: 0; font-size: 28px; font-weight: 800; background: linear-gradient(to right, #1e40af, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;'>Reservation Confirmed!</h1>
-                    <div style='color: #64748b; font-size: 15px; margin-top: 10px; font-weight: 500;'>" . date('l, F j, Y', strtotime($date)) . " at " . date('g:i A', strtotime($time)) . "</div>
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset='UTF-8'>
+            <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+            <title>Reservation Confirmation - KapperOmid</title>
+        </head>
+        <body style='margin: 0; padding: 0; background-color: #f5f5f5; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;'>
+            <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%' style='background-color: #f5f5f5;'>
+                <tr>
+                    <td align='center' style='padding: 20px 0;'>
+                        <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='600' style='max-width: 600px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); overflow: hidden;'>
+                            
+                            <!-- Header Section -->
+                            <tr>
+                                <td style='background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); padding: 40px 30px; text-align: center;'>
+                                    <div style='margin-bottom: 20px;'>
+                                        <img src='https://kapperomid.nl/images/logo.jpeg' alt='KapperOmid Logo' style='max-width: 120px; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);'>
+                </div>
+                                    <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;'>Reservation Confirmed!</h1>
+                                    <p style='color: rgba(255, 255, 255, 0.9); margin: 8px 0 0; font-size: 16px; font-weight: 400;'>" . date('l, F j, Y', strtotime($date)) . " at " . date('g:i A', strtotime($time)) . "</p>
+                                </td>
+                            </tr>
+                            
+                            <!-- Content Section -->
+                            <tr>
+                                <td style='padding: 40px 30px;'>
+                                    
+                                    <!-- Reservation Details Card -->
+                                    <div style='background-color: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 24px; border-left: 4px solid #ffd700;'>
+                                        <h2 style='color: #2c3e50; margin: 0 0 20px; font-size: 18px; font-weight: 600;'>
+                                            Reservation Details
+                                        </h2>
+                                        
+                                        <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                            <tr>
+                                                <td style='padding: 12px 0; border-bottom: 1px solid #e9ecef;'>
+                                                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                        <tr>
+                                                            <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Name:</td>
+                                                            <td style='color: #2c3e50; font-size: 15px; font-weight: 600;'>" . htmlspecialchars($name) . "</td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style='padding: 12px 0; border-bottom: 1px solid #e9ecef;'>
+                                                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                        <tr>
+                                                            <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Service:</td>
+                                                            <td style='color: #2c3e50; font-size: 15px; font-weight: 600;'>" . htmlspecialchars($service) . "</td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style='padding: 12px 0; border-bottom: 1px solid #e9ecef;'>
+                                                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                        <tr>
+                                                            <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Date:</td>
+                                                            <td style='color: #2c3e50; font-size: 15px; font-weight: 600;'>" . date('l, F j, Y', strtotime($date)) . "</td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style='padding: 12px 0; border-bottom: 1px solid #e9ecef;'>
+                                                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                        <tr>
+                                                            <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Time:</td>
+                                                            <td style='color: #2c3e50; font-size: 15px; font-weight: 600;'>" . date('g:i A', strtotime($time)) . "</td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style='padding: 12px 0;'>
+                                                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                        <tr>
+                                                            <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Phone:</td>
+                                                            <td style='color: #2c3e50; font-size: 15px; font-weight: 500;'>" . htmlspecialchars($phone) . "</td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                        </table>
                 </div>
 
-                <!-- Reservation Details -->
-                <div style='background: #f8fafc; border-radius: 15px; padding: 30px; margin-bottom: 30px;'>
-                    <h2 style='color: #0f172a; margin: 0 0 20px; font-size: 20px; font-weight: 600;'>Reservation Details</h2>
-                    <div style='color: #334155; font-size: 15px; line-height: 1.6;'>
-                        <p style='margin: 0 0 10px;'><strong>Name:</strong> " . htmlspecialchars($name) . "</p>
-                        <p style='margin: 0 0 10px;'><strong>Service:</strong> " . htmlspecialchars($service) . "</p>
-                        <p style='margin: 0 0 10px;'><strong>Date:</strong> " . date('l, F j, Y', strtotime($date)) . "</p>
-                        <p style='margin: 0 0 10px;'><strong>Time:</strong> " . date('g:i A', strtotime($time)) . "</p>
-                        <p style='margin: 0;'><strong>Phone:</strong> " . htmlspecialchars($phone) . "</p>
-                    </div>
-                </div>
-
+                                    " . (!empty($notes) ? "
                 <!-- Notes Section -->
-                " . (!empty($notes) ? "
-                <div style='margin-bottom: 30px;'>
-                    <h3 style='color: #0f172a; margin: 0 0 10px; font-size: 16px; font-weight: 600;'>Additional Notes</h3>
-                    <p style='color: #334155; font-size: 15px; line-height: 1.6; margin: 0;'>" . htmlspecialchars($notes) . "</p>
+                                    <div style='background-color: #ffffff; border: 2px solid #ffd700; border-radius: 12px; padding: 24px; margin-bottom: 24px;'>
+                                        <h2 style='color: #2c3e50; margin: 0 0 16px; font-size: 18px; font-weight: 600;'>
+                                            Additional Notes
+                                        </h2>
+                                        <div style='background-color: #f8f9fa; border-radius: 8px; padding: 20px; border-left: 4px solid #ffd700;'>
+                                            <p style='color: #2c3e50; margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-line;'>" . htmlspecialchars($notes) . "</p>
+                                        </div>
                 </div>
                 " : "") . "
 
-                <!-- Enhanced Footer -->
-                <div style='text-align: center; margin-top: 40px; padding-top: 40px; border-top: 1px solid #e2e8f0;'>
-                    <div style='background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 20px; border-radius: 12px; margin-bottom: 20px;'>
-                        <p style='color: #f8fafc; margin: 0; font-size: 16px; font-weight: 600;'>Thank you for choosing our services!</p>
-                        <p style='color: #cbd5e1; margin: 8px 0 0; font-size: 13px;'>We look forward to seeing you</p>
+                                    <!-- Action Button -->
+                                    <div style='text-align: center; margin: 32px 0;'>
+                                        <a href='mailto:info@kapperomid.nl?subject=Reservation Question' style='display: inline-block; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #ffffff; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);'>
+                                            Contact Us
+                                        </a>
                     </div>
-                    <p style='color: #94a3b8; margin: 0; font-size: 12px; font-style: italic;'>If you need to modify or cancel your reservation, please contact us.</p>
+                                    
+                                    <!-- Contact Information -->
+                                    <div style='background-color: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 24px; border-left: 4px solid #ffd700;'>
+                                        <h3 style='color: #2c3e50; margin: 0 0 16px; font-size: 16px; font-weight: 600;'>
+                                            Need to reach us?
+                                        </h3>
+                                        <p style='color: #6c757d; margin: 0 0 12px; font-size: 14px; line-height: 1.5;'>
+                                            If you need to make any changes to your reservation or have any questions, please don't hesitate to contact us:
+                                        </p>
+                                        <div style='margin: 16px 0;'>
+                                            <p style='color: #2c3e50; margin: 0; font-size: 16px; font-weight: 600;'>
+                                                📞 " . SALON_PHONE . "
+                                            </p>
+                                            <p style='color: #6c757d; margin: 4px 0 0; font-size: 12px;'>
+                                                Available during business hours: Monday - Saturday, 9:00 AM - 7:00 PM
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                </td>
+                            </tr>
+                            
+                            <!-- Footer Section -->
+                            <tr>
+                                <td style='background-color: #2c3e50; padding: 24px 30px; text-align: center;'>
+                                    <div style='margin-bottom: 16px;'>
+                                        <h3 style='color: #ffffff; margin: 0; font-size: 18px; font-weight: 600;'>KapperOmid</h3>
+                                        <p style='color: rgba(255, 255, 255, 0.8); margin: 4px 0 0; font-size: 14px;'>Professional Hair Care Services</p>
                 </div>
+                                    <div style='border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 16px;'>
+                                        <p style='color: rgba(255, 255, 255, 0.6); margin: 0; font-size: 12px;'>Thank you for choosing our services! We look forward to seeing you.</p>
             </div>
-        </div>";
+                                </td>
+                            </tr>
+                            
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </body>
+        </html>";
 
         // Plain text version
         $mail->AltBody = "
@@ -130,11 +245,27 @@ ADDITIONAL NOTES
 {$notes}
 
 " : "") . "
-Thank you for choosing our services! We look forward to seeing you.
+CONTACT INFORMATION
+------------------
+If you need to make any changes to your reservation or have any questions, please contact us:
 
-If you need to modify or cancel your reservation, please contact us.";
+Phone: " . SALON_PHONE . "
+Available: Monday - Saturday, 9:00 AM - 7:00 PM
+
+Thank you for choosing our services! We look forward to seeing you.";
 
         $mail->send();
+
+        // Record user visit for loyalty program (if user is logged in)
+        if ($user_id) {
+            // Get service price for the visit record
+            $service_stmt = $pdo->prepare("SELECT price FROM services WHERE name = ?");
+            $service_stmt->execute([$service]);
+            $service_price = $service_stmt->fetchColumn();
+            
+            // Record the visit
+            recordUserVisit($user_id, $reservation_id, $service, $service_price);
+        }
         
         // Commit transaction
         $pdo->commit();
@@ -158,4 +289,4 @@ If you need to modify or cancel your reservation, please contact us.";
 // If not POST request, redirect to reservation page
 header('Location: ../reservation.php');
 exit;
-?> 
+?>

@@ -2,6 +2,16 @@
 $page_title = 'Onze Diensten';
 $current_page = 'services';
 require_once 'includes/header.php';
+require_once 'includes/db.php';
+
+// Get services from database
+try {
+    $stmt = $pdo->query("SELECT * FROM services ORDER BY created_at DESC");
+    $services = $stmt->fetchAll();
+} catch (PDOException $e) {
+    error_log("Services fetch error: " . $e->getMessage());
+    $services = [];
+}
 ?>
 
 <!-- Link to external CSS file -->
@@ -13,20 +23,16 @@ require_once 'includes/header.php';
 <section class="hero-section">
     <div class="hero-content">
         <div class="hero-text">
-            <div class="hero-badge">Premium Haarverzorging</div>
-            <h1 class="hero-title">
-                Ontdek Onze <strong>Luxe Diensten</strong>
-            </h1>
-            <p class="hero-subtitle">
-                Van professioneel knippen tot revitaliserende behandelingen - wij zorgen voor uw perfecte look
-            </p>
+            <div class="hero-badge"><?php echo t('srv_hero_badge'); ?></div>
+            <h1 class="hero-title"><?php echo t('srv_hero_title'); ?></h1>
+            <p class="hero-subtitle"><?php echo t('srv_hero_sub'); ?></p>
             <a href="#services" class="hero-cta">
-                <span>Bekijk Onze Diensten</span>
+                <span><?php echo t('srv_hero_cta'); ?></span>
                 <i class="fas fa-arrow-down"></i>
             </a>
         </div>
         <div class="hero-image">
-            <img src="images/diensten.jpeg" alt="Onze Diensten">
+            <img src="images/diensten.jpeg" alt="Onze Barber Diensten">
         </div>
     </div>
 </section>
@@ -35,123 +41,45 @@ require_once 'includes/header.php';
 <section class="services-section" id="services">
     <div class="services-container">
         <div class="section-header">
-            <div class="section-badge">Onze Diensten</div>
-            <h2 class="section-title">
-                Premium <strong>Haarverzorging</strong>
-            </h2>
-            <p class="section-subtitle">
-                Elke service wordt uitgevoerd met de hoogste kwaliteit en aandacht voor detail door onze ervaren professionals.
-            </p>
+            <h2 class="section-title"><?php echo t('srv_section_title'); ?></h2>
+            <p class="section-subtitle"><?php echo t('srv_section_sub'); ?></p>
         </div>
         
         <div class="services-grid">
-            <!-- Haircut Service -->
-            <div class="service-card">
-                <img src="images/haircut.jpg" alt="Professioneel Knippen" class="service-image">
-                <div class="service-content">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-cut"></i>
-                        </div>
-                        <h3 class="service-title">Professioneel Knippen</h3>
-                    </div>
-                    <p class="service-description">
-                        Professionele knipbeurt aangepast aan uw stijl en gezichtsvorm.
-                    </p>
-                    <ul class="service-features">
-                        <li>Gratis consultatie</li>
-                        <li>Wassen en drogen</li>
-                        <li>Styling tips</li>
-                    </ul>
-                    <div class="service-footer">
-                        <div class="service-price">Vanaf €25</div>
-                        <a href="reservation.php?service=haircut" class="service-button">
-                            Afspraak Maken
-                        </a>
-                    </div>
+            <?php if (empty($services)): ?>
+                <div class="no-services">
+                    <i class="fas fa-cut fa-3x"></i>
+                    <h3>Geen diensten beschikbaar</h3>
+                    <p>Er zijn momenteel geen diensten beschikbaar. Neem contact met ons op voor meer informatie.</p>
                 </div>
-            </div>
-            
-            <!-- Coloring Service -->
-            <div class="service-card">
-                <img src="images/coloring.jpg" alt="Haarkleuring" class="service-image">
-                <div class="service-content">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-palette"></i>
+            <?php else: ?>
+                <?php foreach ($services as $service): ?>
+                    <div class="service-card">
+                        <img src="<?php echo !empty($service['image_url']) ? htmlspecialchars($service['image_url']) : 'images/hero.jpg'; ?>" 
+                             alt="<?php echo htmlspecialchars($service['name']); ?>" class="service-image">
+                        <div class="service-content">
+                            <div class="service-header">
+                                <div class="service-icon">
+                                    <i class="fas fa-cut"></i>
+                                </div>
+                                <h3 class="service-title"><?php echo htmlspecialchars($service['name']); ?></h3>
+                            </div>
+                            <p class="service-description"><?php echo htmlspecialchars($service['description'] ?? 'Professionele service van hoge kwaliteit.'); ?></p>
+                            <ul class="service-features">
+                                <li>Professionele behandeling</li>
+                                <li>Hoge kwaliteit producten</li>
+                                <li>Ervaren stylist</li>
+                            </ul>
+                            <div class="service-footer">
+                                <div class="service-price">€<?php echo number_format($service['price'], 2); ?></div>
+                                <a href="reservation.php?service=<?php echo urlencode($service['name']); ?>" class="service-button">
+                                    <?php echo t('srv_book'); ?>
+                                </a>
+                            </div>
                         </div>
-                        <h3 class="service-title">Haarkleuring</h3>
                     </div>
-                    <p class="service-description">
-                        Van highlights tot volledige kleurverandering met premium producten.
-                    </p>
-                    <ul class="service-features">
-                        <li>Kleur consultatie</li>
-                        <li>Premium producten</li>
-                        <li>Naverzorging</li>
-                    </ul>
-                    <div class="service-footer">
-                        <div class="service-price">Vanaf €60</div>
-                        <a href="reservation.php?service=coloring" class="service-button">
-                            Afspraak Maken
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Styling Service -->
-            <div class="service-card">
-                <img src="images/styling.jpg" alt="Haarstyling" class="service-image">
-                <div class="service-content">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-magic"></i>
-                        </div>
-                        <h3 class="service-title">Haarstyling</h3>
-                    </div>
-                    <p class="service-description">
-                        Speciale styling voor bruiloften, feesten en dagelijkse gelegenheden.
-                    </p>
-                    <ul class="service-features">
-                        <li>Bruidsstyling</li>
-                        <li>Feest styling</li>
-                        <li>Dagelijkse styling</li>
-                    </ul>
-                    <div class="service-footer">
-                        <div class="service-price">Vanaf €40</div>
-                        <a href="reservation.php?service=styling" class="service-button">
-                            Afspraak Maken
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Treatment Service -->
-            <div class="service-card">
-                <img src="images/treatment.jpg" alt="Haarbehandeling" class="service-image">
-                <div class="service-content">
-                    <div class="service-header">
-                        <div class="service-icon">
-                            <i class="fas fa-spa"></i>
-                        </div>
-                        <h3 class="service-title">Haarbehandeling</h3>
-                    </div>
-                    <p class="service-description">
-                        Intensieve verzorgingsbehandelingen voor gezond en mooi haar.
-                    </p>
-                    <ul class="service-features">
-                        <li>Keratine behandeling</li>
-                        <li>Olie therapie</li>
-                        <li>Hydratatie behandeling</li>
-                    </ul>
-                    <div class="service-footer">
-                        <div class="service-price">Vanaf €45</div>
-                        <a href="reservation.php?service=treatment" class="service-button">
-                            Afspraak Maken
-                        </a>
-                    </div>
-                </div>
-            </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -193,21 +121,7 @@ require_once 'includes/header.php';
     </div>
 </section>
 
-<!-- CTA Section -->
-<section class="cta-section">
-    <div class="cta-container">
-        <h2 class="cta-title">
-            Klaar Voor Uw <strong>Nieuwe Look?</strong>
-        </h2>
-        <p class="cta-subtitle">
-            Boek vandaag nog een afspraak en ervaar het verschil van professionele haarverzorging.
-        </p>
-        <a href="reservation.php" class="cta-button">
-            <span>Boek Nu Een Afspraak</span>
-            <i class="fas fa-calendar-alt"></i>
-        </a>
-    </div>
-</section>
+<!-- CTA Section removed as requested -->
 </div> <!-- End services-page container -->
 
 <?php require_once 'includes/footer.php'; ?>

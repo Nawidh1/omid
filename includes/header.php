@@ -1,17 +1,30 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+require_once __DIR__ . '/functions.php';
 ?>
 <!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?php echo isset($page_title) ? $page_title . ' - Kapsalon' : 'Kapsalon'; ?></title>
+    <title><?php echo isset($page_title) ? $page_title . ' - KapperOmid' : 'KapperOmid'; ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?php echo time(); ?>">
     <style>
+        /* Page transition */
+        .page-transition {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 300ms ease, transform 300ms ease;
+        }
+        .page-transition.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
         /* Header Styles */
         .navbar {
             background: rgba(255, 255, 255, 0.98);
@@ -32,6 +45,11 @@ session_start();
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+        }
+        
+        /* Remove padding for admin pages */
+        body.admin-page {
+            padding-top: 0;
         }
 
         main {
@@ -72,10 +90,16 @@ session_start();
             font-size: 1.25rem;
             color: #1e293b;
             transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .navbar-toggler:hover {
+            color: #ffd700;
+            background: rgba(255, 107, 53, 0.1);
         }
 
         .navbar-toggler:focus {
-            box-shadow: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
         }
 
         .navbar-nav {
@@ -85,10 +109,15 @@ session_start();
         .nav-link {
             color: #1e293b;
             font-weight: 500;
+            font-size: 1rem;
             padding: 0.5rem 1rem;
             border-radius: 8px;
             transition: all 0.3s ease;
             position: relative;
+            min-width: 100px;
+            text-align: center;
+            white-space: nowrap;
+            display: inline-block;
         }
 
         .nav-link::after {
@@ -98,7 +127,7 @@ session_start();
             left: 50%;
             width: 0;
             height: 2px;
-            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
             transition: all 0.3s ease;
             transform: translateX(-50%);
         }
@@ -110,7 +139,9 @@ session_start();
 
         .nav-link:hover,
         .nav-link.active {
-            color: #3b82f6;
+            color: #ffd700;
+            font-size: 1rem;
+            font-weight: 500;
         }
 
         /* Responsive Styles */
@@ -121,6 +152,11 @@ session_start();
                 border-radius: 12px;
                 margin-top: 1rem;
                 box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                border: 1px solid rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-collapse.show {
+                display: block !important;
             }
 
             .navbar-nav {
@@ -128,14 +164,26 @@ session_start();
             }
 
             .nav-link {
-                padding: 0.75rem 1rem;
+                padding: 0.75rem 1.5rem;
                 border-radius: 8px;
-                background: rgba(59, 130, 246, 0.05);
+                background: rgba(255, 107, 53, 0.05);
+                font-size: 1rem;
+                font-weight: 500;
+                min-width: 150px;
+                width: 100%;
+                text-align: center;
+                display: block;
+                color: #1e293b !important;
+                transition: all 0.3s ease;
+                margin-bottom: 0.5rem;
             }
 
             .nav-link:hover,
             .nav-link.active {
-                background: rgba(59, 130, 246, 0.1);
+                background: rgba(255, 107, 53, 0.1);
+                color: #ffd700 !important;
+                font-size: 1rem;
+                font-weight: 500;
             }
 
             .nav-link::after {
@@ -189,20 +237,130 @@ session_start();
             }
 
             .nav-link {
-                padding: 0.5rem 0.75rem;
+                padding: 0.75rem 1.5rem;
                 font-size: 0.9rem;
+                font-weight: 500;
+                min-width: 120px;
+                width: 100%;
+                text-align: center;
+                display: block;
+                background: rgba(255, 107, 53, 0.05);
+                color: #1e293b !important;
+                margin-bottom: 0.5rem;
+            }
+            
+            .nav-link:hover,
+            .nav-link.active {
+                font-size: 0.9rem;
+                font-weight: 500;
+                background: rgba(255, 107, 53, 0.1);
+                color: #ffd700 !important;
+            }
+        }
+
+        /* Dropdown Menu Styling */
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+
+        .dropdown-item {
+            color: #1e293b;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            color: #ffd700;
+        }
+
+        .dropdown-divider {
+            border-color: rgba(255, 107, 53, 0.1);
+        }
+
+        /* Mobile dropdown styling */
+        @media (max-width: 991.98px) {
+            .dropdown-menu {
+                position: static !important;
+                transform: none !important;
+                box-shadow: none;
+                background: rgba(255, 107, 53, 0.05);
+                border: 1px solid rgba(255, 107, 53, 0.1);
+                margin-top: 0.5rem;
+                border-radius: 8px;
+            }
+
+            .dropdown-item {
+                padding: 0.75rem 1.5rem;
+                color: #1e293b;
+                border-radius: 0;
+            }
+
+            .dropdown-item:hover {
+                background: rgba(255, 107, 53, 0.1);
+                color: #ffd700;
+            }
+
+            .dropdown-item:first-child {
+                border-top-left-radius: 8px;
+                border-top-right-radius: 8px;
+            }
+
+            .dropdown-item:last-child {
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
             }
         }
     </style>
+    <script>
+        // Prevent burger menu from closing when clicking on links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link:not(.dropdown-toggle)');
+            const dropdownItems = document.querySelectorAll('.dropdown-item');
+            
+            // Close menu when clicking on regular nav links (not dropdown toggles)
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                });
+            });
+            
+            // Close menu when clicking on dropdown items
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                });
+            });
+        });
+    </script>
 </head>
-<body>
+<?php 
+// Check if we're in admin directory
+$is_admin_page = strpos($_SERVER['REQUEST_URI'], '/admin/') !== false;
+?>
+<body<?php echo $is_admin_page ? ' class="admin-page"' : ''; ?>>
+    <?php 
+    // Only show navbar if NOT in admin pages
+    if (!$is_admin_page): 
+    ?>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
             <a class="navbar-brand" href="index.php">
                 <div class="logo-container">
-                    <img src="images/omid.jpeg" alt="Kapsalon Logo" class="logo-img">
+                    <img src="images/omid.jpeg" alt="KapperOmid Logo" class="logo-img">
                 </div>
-                <span class="brand-text">Kapsalon</span>
+                <span class="brand-text">KapperOmid</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                 <i class="fas fa-bars"></i>
@@ -210,19 +368,57 @@ session_start();
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $current_page === 'home' ? 'active' : ''; ?>" href="index.php">Home</a>
+                        <a class="nav-link <?php echo $current_page === 'home' ? 'active' : ''; ?>" href="index.php"><?php echo t('nav_home'); ?></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $current_page === 'services' ? 'active' : ''; ?>" href="services.php">Diensten</a>
+                        <a class="nav-link <?php echo $current_page === 'gallery' ? 'active' : ''; ?>" href="galerij.php"><?php echo t('nav_gallery'); ?></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $current_page === 'reservation' ? 'active' : ''; ?>" href="reservation.php">Afspraak Maken</a>
+                        <a class="nav-link <?php echo $current_page === 'webshop' ? 'active' : ''; ?>" href="webshop.php"><?php echo t('nav_webshop'); ?></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $current_page === 'contact' ? 'active' : ''; ?>" href="contact.php">Contact</a>
+                        <a class="nav-link <?php echo $current_page === 'services' ? 'active' : ''; ?>" href="services.php"><?php echo t('nav_services'); ?></a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo $current_page === 'reservation' ? 'active' : ''; ?>" href="reservation.php"><?php echo t('nav_reservation'); ?></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?php echo $current_page === 'contact' ? 'active' : ''; ?>" href="contact.php"><?php echo t('nav_contact'); ?></a>
+                    </li>
+                    
+                    <?php if (isset($_SESSION['user_id'])): ?>
+                        <?php if ($_SESSION['user_role'] === 'admin'): ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="admin/dashboard.php">
+                                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                                </a>
+                            </li>
+                        <?php endif; ?>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user me-1"></i><?php echo htmlspecialchars($_SESSION['user_name']); ?>
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" href="profile.php"><i class="fas fa-user-edit me-2"></i>Profiel</a></li>
+                                <?php if ($_SESSION['user_role'] !== 'admin'): ?>
+                                    <li><a class="dropdown-item" href="my-reservations.php"><i class="fas fa-calendar-alt me-2"></i>Mijn Afspraken</a></li>
+                                    <li><a class="dropdown-item" href="my-coupons.php"><i class="fas fa-ticket-alt me-2"></i>Mijn Coupons</a></li>
+                                <?php endif; ?>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="logout.php"><i class="fas fa-sign-out-alt me-2"></i>Uitloggen</a></li>
+                            </ul>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item">
+                            <a class="nav-link" href="auth.php">
+                                <i class="fas fa-sign-in-alt me-1"></i>Inloggen
+                            </a>
+                        </li>
+                    <?php endif; ?>
+                    
                 </ul>
             </div>
         </div>
     </nav>
-    <main> 
+    <?php endif; ?>
+    <main class="page-transition is-visible"> 

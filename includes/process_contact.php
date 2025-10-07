@@ -48,14 +48,14 @@ try {
     $mail->isSMTP();
     $mail->Host = SMTP_HOST;
     $mail->SMTPAuth = true;
-    $mail->Username = SMTP_USER;
-    $mail->Password = SMTP_PASS;
+    $mail->Username = SMTP_USERNAME;
+    $mail->Password = SMTP_PASSWORD;
     $mail->SMTPSecure = SMTP_SECURE;
     $mail->Port = SMTP_PORT;
     $mail->CharSet = 'UTF-8';
 
     // Recipients
-    $mail->setFrom(SMTP_USER, SMTP_FROM_NAME);
+    $mail->setFrom(SMTP_USERNAME, SMTP_FROM_NAME);
     $mail->addAddress(ADMIN_EMAIL, 'Admin');
     $mail->addReplyTo($email, $name);
 
@@ -63,58 +63,115 @@ try {
     $mail->isHTML(true);
     $mail->Subject = "💌 New Message - " . $subject;
 
-    // Email body with enhanced modern styling
+    // Email body with completely new modern design
     $mail->Body = "
-    <div style='font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 40px 20px;'>
-        <div style='background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);'>
-            <!-- Enhanced Header -->
-            <div style='text-align: center; margin-bottom: 40px; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); padding: 30px; border-radius: 15px;'>
-                <div style='font-size: 48px; margin-bottom: 15px;'>💌</div>
-                <h1 style='color: #0f172a; margin: 0; font-size: 28px; font-weight: 800; background: linear-gradient(to right, #1e40af, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;'>New Message Received</h1>
-                <div style='color: #64748b; font-size: 15px; margin-top: 10px; font-weight: 500;'>" . date('l, F j, Y \a\t g:i A') . "</div>
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+        <title>New Message - KapperOmid</title>
+    </head>
+    <body style='margin: 0; padding: 0; background-color: #f5f5f5; font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif;'>
+        <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%' style='background-color: #f5f5f5;'>
+            <tr>
+                <td align='center' style='padding: 20px 0;'>
+                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='600' style='max-width: 600px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); overflow: hidden;'>
+                        
+                            <!-- Header Section -->
+                            <tr>
+                                <td style='background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); padding: 40px 30px; text-align: center;'>
+                                    <div style='margin-bottom: 20px;'>
+                                        <img src='https://kapperomid.nl/images/logo.jpeg' alt='KapperOmid Logo' style='max-width: 120px; height: auto; border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);'>
+                                    </div>
+                                    <h1 style='color: #ffffff; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.5px;'>New Message</h1>
+                                    <p style='color: rgba(255, 255, 255, 0.9); margin: 8px 0 0; font-size: 16px; font-weight: 400;'>" . date('l, F j, Y \a\t g:i A') . "</p>
+                                </td>
+                            </tr>
+                        
+                        <!-- Content Section -->
+                        <tr>
+                            <td style='padding: 40px 30px;'>
+                                
+                                <!-- Sender Info Card -->
+                                <div style='background-color: #f8f9fa; border-radius: 12px; padding: 24px; margin-bottom: 24px; border-left: 4px solid #ffd700;'>
+                                    <h2 style='color: #2c3e50; margin: 0 0 20px; font-size: 18px; font-weight: 600;'>
+                                        Sender Information
+                                    </h2>
+                                    
+                                    <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                        <tr>
+                                            <td style='padding: 12px 0; border-bottom: 1px solid #e9ecef;'>
+                                                <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                    <tr>
+                                                        <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Name:</td>
+                                                        <td style='color: #2c3e50; font-size: 15px; font-weight: 600;'>" . htmlspecialchars($name) . "</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style='padding: 12px 0; border-bottom: 1px solid #e9ecef;'>
+                                                <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                    <tr>
+                                                        <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Email:</td>
+                                                        <td style='color: #2c3e50; font-size: 15px; font-weight: 500;'>" . htmlspecialchars($email) . "</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style='padding: 12px 0;'>
+                                                <table role='presentation' cellspacing='0' cellpadding='0' border='0' width='100%'>
+                                                    <tr>
+                                                        <td style='color: #6c757d; font-size: 14px; font-weight: 500; width: 80px;'>Subject:</td>
+                                                        <td style='color: #2c3e50; font-size: 15px; font-weight: 600;'>" . htmlspecialchars($subject) . "</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
             </div>
 
-            <!-- Enhanced Sender Info Box -->
-            <div style='background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%); border-radius: 15px; padding: 30px; margin-bottom: 30px; border: 1px solid #cbd5e1;'>
-                <h2 style='color: #0f172a; font-size: 20px; margin: 0 0 20px; padding-bottom: 15px; border-bottom: 2px solid #cbd5e1; display: flex; align-items: center; gap: 10px;'>
-                    <span style='font-size: 24px;'>👤</span>
-                    <span style='background: linear-gradient(to right, #334155, #475569); -webkit-background-clip: text; -webkit-text-fill-color: transparent;'>Sender Details</span>
+                                <!-- Message Content Card -->
+                                <div style='background-color: #ffffff; border: 2px solid #ffd700; border-radius: 12px; padding: 24px; margin-bottom: 24px;'>
+                                    <h2 style='color: #2c3e50; margin: 0 0 16px; font-size: 18px; font-weight: 600;'>
+                                        Message Content
                 </h2>
-                <div style='display: grid; gap: 15px;'>
-                    <div style='display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(255, 255, 255, 0.7); border-radius: 8px;'>
-                        <span style='color: #64748b; font-size: 15px; font-weight: 500;'>Name</span>
-                        <span style='color: #1e293b; font-weight: 600; letter-spacing: 0.5px;'>" . htmlspecialchars($name) . "</span>
-                    </div>
-                    <div style='display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(255, 255, 255, 0.7); border-radius: 8px;'>
-                        <span style='color: #64748b; font-size: 15px; font-weight: 500;'>Email</span>
-                        <span style='color: #1e293b; letter-spacing: 0.5px;'>" . htmlspecialchars($email) . "</span>
-                    </div>
-                    <div style='display: flex; justify-content: space-between; align-items: center; padding: 10px; background: rgba(255, 255, 255, 0.7); border-radius: 8px;'>
-                        <span style='color: #64748b; font-size: 15px; font-weight: 500;'>Subject</span>
-                        <span style='color: #1e293b; font-weight: 600; letter-spacing: 0.5px;'>" . htmlspecialchars($subject) . "</span>
-                    </div>
+                                    <div style='background-color: #f8f9fa; border-radius: 8px; padding: 20px; border-left: 4px solid #ffd700;'>
+                                        <p style='color: #2c3e50; margin: 0; font-size: 15px; line-height: 1.6; white-space: pre-line;'>" . nl2br(htmlspecialchars($message)) . "</p>
                 </div>
             </div>
 
-            <!-- Enhanced Message Box -->
-            <div style='background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-radius: 15px; padding: 30px; margin-bottom: 30px; border: 1px solid #bae6fd;'>
-                <h2 style='color: #0f172a; font-size: 20px; margin: 0 0 20px; padding-bottom: 15px; border-bottom: 2px solid #bae6fd; display: flex; align-items: center; gap: 10px;'>
-                    <span style='font-size: 24px;'>✉️</span>
-                    <span style='background: linear-gradient(to right, #0c4a6e, #0284c7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;'>Message Content</span>
-                </h2>
-                <div style='color: #0c4a6e; line-height: 1.8; font-size: 15px; background: rgba(255, 255, 255, 0.7); padding: 20px; border-radius: 8px; white-space: pre-line;'>" . nl2br(htmlspecialchars($message)) . "</div>
+                                <!-- Action Button -->
+                                <div style='text-align: center; margin: 32px 0;'>
+                                    <a href='mailto:" . htmlspecialchars($email) . "?subject=Re: " . urlencode($subject) . "' style='display: inline-block; background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%); color: #ffffff; text-decoration: none; padding: 16px 32px; border-radius: 8px; font-weight: 600; font-size: 16px; box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);'>
+                                        Reply to Message
+                                    </a>
             </div>
 
-            <!-- Enhanced Footer -->
-            <div style='text-align: center; margin-top: 40px; padding-top: 40px; border-top: 1px solid #e2e8f0;'>
-                <div style='background: linear-gradient(135deg, #1e293b 0%, #334155 100%); padding: 20px; border-radius: 12px; margin-bottom: 20px;'>
-                    <p style='color: #f8fafc; margin: 0; font-size: 16px; font-weight: 600;'>Kapsalon Contact System</p>
-                    <p style='color: #cbd5e1; margin: 8px 0 0; font-size: 13px;'>💌 Connecting with our customers</p>
+                            </td>
+                        </tr>
+                        
+                        <!-- Footer Section -->
+                        <tr>
+                            <td style='background-color: #2c3e50; padding: 24px 30px; text-align: center;'>
+                                <div style='margin-bottom: 16px;'>
+                                    <h3 style='color: #ffffff; margin: 0; font-size: 18px; font-weight: 600;'>KapperOmid</h3>
+                                    <p style='color: rgba(255, 255, 255, 0.8); margin: 4px 0 0; font-size: 14px;'>Professional Hair Care Services</p>
                 </div>
-                <p style='color: #94a3b8; margin: 0; font-size: 12px; font-style: italic;'>This is an automated message</p>
+                                <div style='border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 16px;'>
+                                    <p style='color: rgba(255, 255, 255, 0.6); margin: 0; font-size: 12px;'>This is an automated message from your website contact form.</p>
             </div>
-        </div>
-    </div>";
+                            </td>
+                        </tr>
+                        
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+    </html>";
 
     // Plain text version
     $mail->AltBody = "
@@ -144,4 +201,32 @@ This is an automated message from your website's contact form.";
 // Redirect back to contact page
 header("Location: ../contact.php");
 exit();
+?> 
+
+
+
+This is an automated message from your website's contact form.";
+
+
+
+    $mail->send();
+
+    $_SESSION['success_message'] = "Thank you for your message! We will get back to you soon.";
+
+    
+
+} catch(Exception $e) {
+
+    $_SESSION['error_message'] = "Sorry, there was an error sending your message. Please try again later.";
+
+}
+
+
+
+// Redirect back to contact page
+
+header("Location: ../contact.php");
+
+exit();
+
 ?> 
