@@ -706,8 +706,8 @@ body.admin-page {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(8px);
     z-index: 99999;
@@ -717,6 +717,7 @@ body.admin-page {
     padding: 1rem;
     animation: fadeIn 0.3s ease-out;
     box-sizing: border-box;
+    overflow-y: auto;
 }
 
 @keyframes fadeIn {
@@ -738,6 +739,7 @@ body.admin-page {
     margin: auto;
     display: flex;
     flex-direction: column;
+    transform: translateY(0);
 }
 
 @keyframes slideInUp {
@@ -889,23 +891,25 @@ textarea.modern-form-control {
 }
 
 .btn-cancel {
-    background: #6b7280;
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
     color: white;
     border: none;
     padding: 0.75rem 1.5rem;
     border-radius: var(--border-radius);
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.875rem;
     cursor: pointer;
     transition: var(--transition);
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
 }
 
 .btn-cancel:hover {
-    background: #4b5563;
+    background: linear-gradient(135deg, #b91c1c, #991b1b);
     transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
 }
 
 .btn-confirm {
@@ -934,13 +938,17 @@ textarea.modern-form-control {
 @media (max-width: 768px) {
     .modern-modal-overlay {
         padding: 0.5rem;
+        align-items: flex-start;
+        padding-top: 2rem;
     }
     
     .modern-modal-container {
         margin: 0;
         max-width: none;
         width: calc(100% - 1rem);
-        max-height: 95vh;
+        max-height: calc(100vh - 4rem);
+        margin-top: auto;
+        margin-bottom: auto;
     }
     
     .modern-modal-header {
@@ -959,6 +967,29 @@ textarea.modern-form-control {
     .btn-confirm {
         width: 100%;
         justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .modern-modal-overlay {
+        padding: 0.25rem;
+        align-items: flex-start;
+        padding-top: 1rem;
+    }
+    
+    .modern-modal-container {
+        width: calc(100% - 0.5rem);
+        max-height: calc(100vh - 2rem);
+        margin-top: auto;
+        margin-bottom: auto;
+    }
+    
+    .modern-modal-header {
+        padding: 1rem;
+    }
+    
+    .modern-modal-form {
+        padding: 1rem;
     }
 }
 
@@ -1043,24 +1074,24 @@ textarea.modern-form-control {
 
 /* Website View Button */
 .btn-website {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+    box-shadow: 0 4px 15px rgba(55, 65, 81, 0.3);
 }
 
 .btn-website:hover {
-    background: linear-gradient(135deg, #059669 0%, #047857 100%);
-    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    box-shadow: 0 8px 25px rgba(55, 65, 81, 0.4);
 }
 
 /* Logout Button */
 .btn-logout {
-    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
-    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+    box-shadow: 0 4px 15px rgba(55, 65, 81, 0.3);
 }
 
 .btn-logout:hover {
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    box-shadow: 0 8px 25px rgba(55, 65, 81, 0.4);
 }
 
 /* Dashboard Title Button */
@@ -1069,7 +1100,7 @@ textarea.modern-form-control {
     align-items: center;
     gap: 10px;
     padding: 14px 24px;
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
     border: none;
     border-radius: 16px;
     color: white;
@@ -1077,7 +1108,7 @@ textarea.modern-form-control {
     font-weight: 700;
     margin: 0;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+    box-shadow: 0 6px 20px rgba(55, 65, 81, 0.4);
     position: relative;
     overflow: hidden;
     cursor: pointer;
@@ -1100,9 +1131,9 @@ textarea.modern-form-control {
 }
 
 .header-title:hover {
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+    box-shadow: 0 10px 30px rgba(55, 65, 81, 0.5);
     text-decoration: none;
     color: white;
 }
@@ -1122,14 +1153,14 @@ textarea.modern-form-control {
     align-items: center;
     gap: 10px;
     padding: 12px 20px;
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
     border: none;
     border-radius: 12px;
     color: white;
     font-size: 14px;
     font-weight: 600;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 4px 15px rgba(55, 65, 81, 0.3);
     position: relative;
     overflow: hidden;
 }
@@ -1150,9 +1181,9 @@ textarea.modern-form-control {
 }
 
 .header-date:hover {
-    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+    box-shadow: 0 8px 25px rgba(55, 65, 81, 0.4);
 }
 
 .header-date i {

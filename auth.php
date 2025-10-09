@@ -122,14 +122,14 @@ include 'includes/header.php';
     display: none !important;
 }
 
-/* Modern geometric background design */
+/* Modern animated background design */
 body {
-    background: #0a0a0a;
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
     position: relative;
     overflow-x: hidden;
 }
 
-/* Animated geometric shapes */
+/* Animated gradient waves */
 body::before {
     content: '';
     position: fixed;
@@ -138,14 +138,14 @@ body::before {
     width: 100%;
     height: 100%;
     background: 
-        linear-gradient(45deg, transparent 30%, rgba(255, 215, 0, 0.03) 50%, transparent 70%),
-        linear-gradient(-45deg, transparent 30%, rgba(255, 215, 0, 0.02) 50%, transparent 70%);
-    background-size: 200px 200px, 150px 150px;
-    animation: slide 15s linear infinite;
+        radial-gradient(ellipse at 20% 20%, rgba(255, 215, 0, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 40% 60%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+    animation: waveMove 12s ease-in-out infinite;
     z-index: -2;
 }
 
-/* Floating gold hexagons */
+/* Floating particles */
 body::after {
     content: '';
     position: fixed;
@@ -154,29 +154,103 @@ body::after {
     width: 100%;
     height: 100%;
     background-image: 
-        radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.1) 0%, transparent 25%),
-        radial-gradient(circle at 85% 75%, rgba(255, 215, 0, 0.08) 0%, transparent 30%),
-        radial-gradient(circle at 50% 10%, rgba(255, 215, 0, 0.06) 0%, transparent 20%),
-        radial-gradient(circle at 25% 85%, rgba(255, 215, 0, 0.12) 0%, transparent 35%),
-        radial-gradient(circle at 75% 40%, rgba(255, 215, 0, 0.07) 0%, transparent 25%);
-    background-size: 300px 300px, 250px 250px, 200px 200px, 350px 350px, 180px 180px;
-    animation: pulse 8s ease-in-out infinite;
+        radial-gradient(2px 2px at 20px 30px, rgba(255, 215, 0, 0.8), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 215, 0, 0.6), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(255, 215, 0, 0.9), transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(255, 215, 0, 0.7), transparent),
+        radial-gradient(2px 2px at 160px 30px, rgba(255, 215, 0, 0.5), transparent),
+        radial-gradient(1px 1px at 200px 60px, rgba(255, 215, 0, 0.8), transparent),
+        radial-gradient(2px 2px at 250px 20px, rgba(255, 215, 0, 0.6), transparent),
+        radial-gradient(1px 1px at 300px 90px, rgba(255, 215, 0, 0.9), transparent);
+    background-repeat: repeat;
+    background-size: 350px 350px;
+    animation: particleFloat 20s linear infinite;
     z-index: -1;
 }
 
-@keyframes slide {
-    0% { transform: translateX(-100px) translateY(-100px); }
-    100% { transform: translateX(100px) translateY(100px); }
+/* Additional floating elements */
+.auth-container::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float1 8s ease-in-out infinite;
+    z-index: 0;
 }
 
-@keyframes pulse {
+.auth-container::after {
+    content: '';
+    position: absolute;
+    top: 60%;
+    right: 15%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float2 10s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes waveMove {
     0%, 100% { 
-        opacity: 0.3;
-        transform: scale(1);
+        transform: translateX(0) translateY(0) rotate(0deg);
+        opacity: 0.8;
+    }
+    25% { 
+        transform: translateX(-20px) translateY(-10px) rotate(1deg);
+        opacity: 0.6;
     }
     50% { 
+        transform: translateX(20px) translateY(-20px) rotate(-1deg);
+        opacity: 0.9;
+    }
+    75% { 
+        transform: translateX(-10px) translateY(10px) rotate(0.5deg);
+        opacity: 0.7;
+    }
+}
+
+@keyframes particleFloat {
+    0% { 
+        transform: translateY(0) translateX(0);
+    }
+    25% { 
+        transform: translateY(-20px) translateX(10px);
+    }
+    50% { 
+        transform: translateY(-40px) translateX(-10px);
+    }
+    75% { 
+        transform: translateY(-20px) translateX(5px);
+    }
+    100% { 
+        transform: translateY(0) translateX(0);
+    }
+}
+
+@keyframes float1 {
+    0%, 100% { 
+        transform: translateY(0) scale(1);
+        opacity: 0.3;
+    }
+    50% { 
+        transform: translateY(-30px) scale(1.2);
         opacity: 0.6;
-        transform: scale(1.1);
+    }
+}
+
+@keyframes float2 {
+    0%, 100% { 
+        transform: translateY(0) scale(1);
+        opacity: 0.2;
+    }
+    50% { 
+        transform: translateY(40px) scale(0.8);
+        opacity: 0.5;
     }
 }
 

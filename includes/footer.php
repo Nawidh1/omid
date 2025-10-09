@@ -2,45 +2,158 @@
     <script>
     (function() {
         const main = document.querySelector('main.page-transition');
-        if (main) {
-            window.addEventListener('pageshow', function() {
-                requestAnimationFrame(function(){
-                    main.classList.add('is-visible');
-                });
+        const loadingOverlay = document.getElementById('pageLoadingOverlay');
+        let isNavigating = false;
+        
+        // Enhanced page transition system
+        function showLoadingOverlay() {
+            if (loadingOverlay) {
+                loadingOverlay.classList.add('is-active');
+            }
+        }
+        
+        function hideLoadingOverlay() {
+            if (loadingOverlay) {
+                loadingOverlay.classList.remove('is-active');
+            }
+        }
+        
+        function getTransitionDirection(currentPath, targetPath) {
+            // Simple logic to determine transition direction based on navigation
+            const currentPage = currentPath.split('/').pop().split('.')[0];
+            const targetPage = targetPath.split('/').pop().split('.')[0];
+            
+            // Define page hierarchy for direction-aware transitions
+            const pageOrder = ['index', 'galerij', 'webshop', 'services', 'reservation', 'contact'];
+            const currentIndex = pageOrder.indexOf(currentPage);
+            const targetIndex = pageOrder.indexOf(targetPage);
+            
+            if (currentIndex === -1 || targetIndex === -1) return 'slide-up';
+            
+            if (targetIndex > currentIndex) return 'slide-left';
+            if (targetIndex < currentIndex) return 'slide-right';
+            return 'slide-up';
+        }
+        
+        function animatePageExit(direction) {
+            if (!main) return Promise.resolve();
+            
+            return new Promise((resolve) => {
+                // Add direction class for exit animation
+                main.classList.add(direction);
+                main.classList.remove('is-visible');
+                
+                // Show loading overlay
+                showLoadingOverlay();
+                
+                setTimeout(resolve, 300);
             });
         }
-
-        // Fade out on navigation (only for main site, not admin pages)
+        
+        function animatePageEnter() {
+            if (!main) return;
+            
+            // Remove all direction classes
+            main.classList.remove('slide-left', 'slide-right', 'slide-up', 'slide-down');
+            
+            // Trigger entrance animation
+            requestAnimationFrame(() => {
+                main.classList.add('is-visible');
+                hideLoadingOverlay();
+            });
+        }
+        
+        // Initialize page on load
+        if (main) {
+            window.addEventListener('pageshow', function() {
+                animatePageEnter();
+                initializeScrollAnimations();
+            });
+        }
+        
+        // Enhanced navigation handling (only for main site, not admin pages)
         if (!window.location.pathname.includes('/admin/')) {
             document.addEventListener('click', function(e) {
-                const link = e.target.closest('a');
-                if (!link) return;
-                const href = link.getAttribute('href');
-                if (!href || href.startsWith('#') || link.target === '_blank' || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-                if (href.indexOf('javascript:') === 0) return;
-                
-                // Prevent double clicks
-                if (link.dataset.navigating === 'true') {
+                if (isNavigating) {
                     e.preventDefault();
                     return;
                 }
                 
-                // Mark as navigating to prevent double clicks
-                link.dataset.navigating = 'true';
+                const link = e.target.closest('a');
+                if (!link) return;
+                
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || link.target === '_blank' || 
+                    href.startsWith('mailto:') || href.startsWith('tel:') || 
+                    href.indexOf('javascript:') === 0) return;
+                
+                // Don't animate for same page
+                if (href === window.location.pathname) return;
                 
                 e.preventDefault();
-                if (main) {
-                    main.classList.remove('is-visible');
-                    setTimeout(function(){ 
-                        window.location.href = href;
-                    }, 200);
-                } else {
+                isNavigating = true;
+                
+                // Get transition direction
+                const direction = getTransitionDirection(window.location.pathname, href);
+                
+                // Animate exit
+                animatePageExit(direction).then(() => {
                     window.location.href = href;
-                }
+                });
             }, true);
         }
+        
+        // Scroll-triggered animations
+        function initializeScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all elements with animate-on-scroll class
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+        
+        // Smooth scroll for anchor links
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href^="#"]');
+            if (!link) return;
+            
+            const targetId = link.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+        
+        // Add loading state to forms
+        document.addEventListener('submit', function(e) {
+            const form = e.target;
+            if (form.tagName === 'FORM' && !form.classList.contains('no-loading')) {
+                const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Bezig...';
+                }
+            }
+        });
+        
     })();
-
     </script>
 
 <footer class="footer">

@@ -15,16 +15,111 @@ require_once __DIR__ . '/functions.php';
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css?v=<?php echo time(); ?>">
     <style>
-        /* Page transition */
+        /* Enhanced Page Transitions */
         .page-transition {
             opacity: 0;
-            transform: translateY(10px);
-            transition: opacity 300ms ease, transform 300ms ease;
+            transform: translateY(20px) scale(0.98);
+            transition: all 600ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            filter: blur(2px);
         }
+        
         .page-transition.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+        
+        /* Loading overlay for page transitions */
+        .page-loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(255, 215, 0, 0.1));
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .page-loading-overlay.is-active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Modern loading spinner */
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 215, 0, 0.2);
+            border-top: 4px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: relative;
+        }
+        
+        .loading-spinner::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: #ffd700;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.7; }
+        }
+        
+        /* Direction-aware transitions */
+        .page-transition.slide-left {
+            transform: translateX(100px) scale(0.95);
+        }
+        
+        .page-transition.slide-right {
+            transform: translateX(-100px) scale(0.95);
+        }
+        
+        .page-transition.slide-up {
+            transform: translateY(50px) scale(0.98);
+        }
+        
+        .page-transition.slide-down {
+            transform: translateY(-50px) scale(0.98);
+        }
+        
+        /* Smooth entrance animations for content */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 800ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animate-on-scroll.is-visible {
             opacity: 1;
             transform: translateY(0);
         }
+        
+        /* Staggered animations for multiple elements */
+        .animate-stagger-1 { transition-delay: 100ms; }
+        .animate-stagger-2 { transition-delay: 200ms; }
+        .animate-stagger-3 { transition-delay: 300ms; }
+        .animate-stagger-4 { transition-delay: 400ms; }
         /* Header Styles */
         .navbar {
             background: rgba(255, 255, 255, 0.98);
@@ -80,7 +175,7 @@ require_once __DIR__ . '/functions.php';
         .brand-text {
             font-size: 1.25rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #000000;
             transition: all 0.3s ease;
         }
 
@@ -88,7 +183,7 @@ require_once __DIR__ . '/functions.php';
             border: none;
             padding: 0.5rem;
             font-size: 1.25rem;
-            color: #1e293b;
+            color: #000000;
             transition: all 0.3s ease;
             border-radius: 8px;
         }
@@ -107,8 +202,8 @@ require_once __DIR__ . '/functions.php';
         }
 
         .nav-link {
-            color: #1e293b;
-            font-weight: 500;
+            color: #000000;
+            font-weight: 600;
             font-size: 1rem;
             padding: 0.5rem 1rem;
             border-radius: 8px;
@@ -141,7 +236,7 @@ require_once __DIR__ . '/functions.php';
         .nav-link.active {
             color: #ffd700;
             font-size: 1rem;
-            font-weight: 500;
+            font-weight: 600;
         }
 
         /* Responsive Styles */
@@ -168,12 +263,12 @@ require_once __DIR__ . '/functions.php';
                 border-radius: 8px;
                 background: rgba(255, 107, 53, 0.05);
                 font-size: 1rem;
-                font-weight: 500;
+                font-weight: 600;
                 min-width: 150px;
                 width: 100%;
                 text-align: center;
                 display: block;
-                color: #1e293b !important;
+                color: #000000 !important;
                 transition: all 0.3s ease;
                 margin-bottom: 0.5rem;
             }
@@ -269,7 +364,7 @@ require_once __DIR__ . '/functions.php';
         }
 
         .dropdown-item {
-            color: #1e293b;
+            color: #000000;
             padding: 0.5rem 1rem;
             transition: all 0.3s ease;
         }
@@ -297,7 +392,7 @@ require_once __DIR__ . '/functions.php';
 
             .dropdown-item {
                 padding: 0.75rem 1.5rem;
-                color: #1e293b;
+                color: #000000;
                 border-radius: 0;
             }
 
@@ -421,4 +516,10 @@ $is_admin_page = strpos($_SERVER['REQUEST_URI'], '/admin/') !== false;
         </div>
     </nav>
     <?php endif; ?>
+    
+    <!-- Page Loading Overlay -->
+    <div class="page-loading-overlay" id="pageLoadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    
     <main class="page-transition is-visible"> 

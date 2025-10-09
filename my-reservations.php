@@ -73,20 +73,232 @@ $current_page = 'my-reservations';
 include 'includes/header.php';
 ?>
 
+<style>
+/* Enhanced Gold & Black Merge Theme for My Reservations */
+body {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 20%, #2a2a2a 40%, #4a4a2a 60%, #6a6a2a 80%, #ffd700 100%);
+    min-height: 100vh;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+/* Page Header Enhancement */
+.page-header-enhanced {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 25%, #2a2a2a 50%, #4a4a2a 75%, #ffd700 100%);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.page-header-enhanced h1 {
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+/* Enhanced Card Styling */
+.reservation-card-enhanced {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 40%, #4a4a2a 70%, #6a6a2a 90%, #ffd700 100%);
+    border: 2px solid #ffd700;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.reservation-card-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ffd700, #ffed4e, #ffd700);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+.reservation-card-enhanced:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(255, 215, 0, 0.4);
+    border-color: #ffed4e;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* Enhanced Button Styling */
+.btn-enhanced {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 50%, #ffd700 100%);
+    color: #000000;
+    border: 2px solid #ffd700;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-enhanced::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-enhanced:hover::before {
+    left: 100%;
+}
+
+.btn-enhanced:hover {
+    background: linear-gradient(135deg, #ffed4e 0%, #ffd700 50%, #ffed4e 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+    color: #000000;
+}
+
+/* Status Badge Enhancement */
+.status-badge-enhanced {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #000000;
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+.status-badge-pending {
+    background: linear-gradient(135deg, #ffc107, #ffed4e);
+    color: #000000;
+}
+
+.status-badge-cancelled {
+    background: linear-gradient(135deg, #dc3545, #ff6b6b);
+    color: #ffffff;
+}
+
+/* Icon Enhancement */
+.icon-enhanced {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.icon-enhanced:hover {
+    color: #ffed4e;
+    transform: scale(1.1);
+}
+
+/* Empty State Enhancement */
+.empty-state-enhanced {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.2);
+}
+
+.empty-state-enhanced i {
+    color: #ffd700;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    margin-bottom: 1rem;
+}
+
+.empty-state-enhanced h4 {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+/* Alert Enhancement */
+.alert-enhanced {
+    border: 2px solid;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.alert-danger.alert-enhanced {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    border-color: #dc3545;
+    color: #ffffff;
+}
+
+.alert-success.alert-enhanced {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border-color: #28a745;
+    color: #ffffff;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+    .page-header-enhanced {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .reservation-card-enhanced {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-enhanced {
+        width: 100%;
+        margin-top: 1rem;
+    }
+}
+</style>
+
 <div class="container py-5">
     <div class="row">
         <div class="col-12">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h1 class="h3 mb-0"><?php echo $_SESSION['user_role'] === 'admin' ? 'Alle Afspraken' : 'Mijn Afspraken'; ?></h1>
-                <?php if ($_SESSION['user_role'] !== 'admin'): ?>
-                    <a href="reservation.php" class="btn btn-primary">
-                        <i class="fas fa-plus me-2"></i>Nieuwe Afspraak
-                    </a>
-                <?php endif; ?>
+            <div class="page-header-enhanced">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-calendar-alt me-2 icon-enhanced"></i>
+                        <?php echo $_SESSION['user_role'] === 'admin' ? 'Alle Afspraken' : 'Mijn Afspraken'; ?>
+                    </h1>
+                    <?php if ($_SESSION['user_role'] !== 'admin'): ?>
+                        <a href="reservation.php" class="btn btn-enhanced">
+                            <i class="fas fa-plus me-2"></i>Nieuwe Afspraak
+                        </a>
+                    <?php endif; ?>
+                </div>
             </div>
 
             <?php if ($error_message): ?>
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show alert-enhanced" role="alert">
                     <i class="fas fa-exclamation-circle me-2"></i>
                     <?php echo htmlspecialchars($error_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -94,7 +306,7 @@ include 'includes/header.php';
             <?php endif; ?>
 
             <?php if ($success_message): ?>
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="alert alert-success alert-dismissible fade show alert-enhanced" role="alert">
                     <i class="fas fa-check-circle me-2"></i>
                     <?php echo htmlspecialchars($success_message); ?>
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
@@ -102,27 +314,25 @@ include 'includes/header.php';
             <?php endif; ?>
 
             <?php if (empty($reservations)): ?>
-                <div class="card">
-                    <div class="card-body text-center py-5">
-                        <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
-                        <h4 class="text-muted">Geen afspraken gevonden</h4>
-                        <p class="text-muted">U heeft nog geen afspraken gemaakt.</p>
-                        <a href="reservation.php" class="btn btn-primary">
-                            <i class="fas fa-plus me-2"></i>Maak uw eerste afspraak
-                        </a>
-                    </div>
+                <div class="empty-state-enhanced">
+                    <i class="fas fa-calendar-times fa-3x mb-3"></i>
+                    <h4>Geen afspraken gevonden</h4>
+                    <p style="color: #ffd700; opacity: 0.8;">U heeft nog geen afspraken gemaakt.</p>
+                    <a href="reservation.php" class="btn btn-enhanced">
+                        <i class="fas fa-plus me-2"></i>Maak uw eerste afspraak
+                    </a>
                 </div>
             <?php else: ?>
                 <div class="row">
                     <?php foreach ($reservations as $reservation): ?>
                         <div class="col-md-6 col-lg-4 mb-4">
-                            <div class="card h-100 shadow-sm">
-                                <div class="card-body">
+                            <div class="card h-100 reservation-card-enhanced">
+                                <div class="card-body" style="color: white;">
                                     <div class="d-flex justify-content-between align-items-start mb-3">
-                                        <h5 class="card-title mb-0"><?php echo htmlspecialchars($reservation['service']); ?></h5>
-                                        <span class="badge bg-<?php 
-                                            echo $reservation['status'] === 'confirmed' ? 'success' : 
-                                                ($reservation['status'] === 'pending' ? 'warning' : 'danger'); 
+                                        <h5 class="card-title mb-0" style="color: #ffd700;"><?php echo htmlspecialchars($reservation['service']); ?></h5>
+                                        <span class="badge <?php 
+                                            echo $reservation['status'] === 'confirmed' ? 'status-badge-enhanced' : 
+                                                ($reservation['status'] === 'pending' ? 'status-badge-pending' : 'status-badge-cancelled'); 
                                         ?>">
                                             <?php echo ucfirst($reservation['status']); ?>
                                         </span>
@@ -130,16 +340,16 @@ include 'includes/header.php';
                                     
                                     <div class="mb-3">
                                         <div class="d-flex align-items-center mb-2">
-                                            <i class="fas fa-calendar-alt text-primary me-2"></i>
-                                            <span><?php echo date('d-m-Y', strtotime($reservation['date'])); ?></span>
+                                            <i class="fas fa-calendar-alt me-2 icon-enhanced"></i>
+                                            <span style="color: white;"><?php echo date('d-m-Y', strtotime($reservation['date'])); ?></span>
                                         </div>
                                         <div class="d-flex align-items-center mb-2">
-                                            <i class="fas fa-clock text-primary me-2"></i>
-                                            <span><?php echo date('H:i', strtotime($reservation['time'])); ?></span>
+                                            <i class="fas fa-clock me-2 icon-enhanced"></i>
+                                            <span style="color: white;"><?php echo date('H:i', strtotime($reservation['time'])); ?></span>
                                         </div>
                                         <div class="d-flex align-items-center mb-2">
-                                            <i class="fas fa-user text-primary me-2"></i>
-                                            <span>
+                                            <i class="fas fa-user me-2 icon-enhanced"></i>
+                                            <span style="color: white;">
                                                 <?php 
                                                 if ($_SESSION['user_role'] === 'admin' && $reservation['first_name']) {
                                                     echo htmlspecialchars($reservation['first_name'] . ' ' . $reservation['last_name']);
@@ -151,15 +361,15 @@ include 'includes/header.php';
                                         </div>
                                         <?php if ($reservation['phone']): ?>
                                             <div class="d-flex align-items-center mb-2">
-                                                <i class="fas fa-phone text-primary me-2"></i>
-                                                <span><?php echo htmlspecialchars($reservation['phone']); ?></span>
+                                                <i class="fas fa-phone me-2 icon-enhanced"></i>
+                                                <span style="color: white;"><?php echo htmlspecialchars($reservation['phone']); ?></span>
                                             </div>
                                         <?php endif; ?>
                                     </div>
                                     
                                     <?php if ($reservation['notes']): ?>
                                         <div class="mb-3">
-                                            <small class="text-muted">
+                                            <small style="color: #ffd700; opacity: 0.8;">
                                                 <strong>Opmerkingen:</strong><br>
                                                 <?php echo nl2br(htmlspecialchars($reservation['notes'])); ?>
                                             </small>
@@ -168,23 +378,24 @@ include 'includes/header.php';
                                     
                                     <?php if ($reservation['status'] === 'cancelled' && !empty($reservation['cancellation_reason'])): ?>
                                         <div class="mb-3">
-                                            <div class="alert alert-danger alert-sm" style="padding: 8px 12px; margin-bottom: 0;">
+                                            <div class="alert alert-danger alert-sm" style="padding: 8px 12px; margin-bottom: 0; background: rgba(220, 53, 69, 0.2); border: 1px solid #dc3545; color: #ffd700;">
                                                 <small>
-                                                    <i class="fas fa-info-circle me-1"></i>
-                                                    <strong>Reden voor annulering:</strong><br>
-                                                    <?php echo htmlspecialchars($reservation['cancellation_reason']); ?>
+                                                    <i class="fas fa-info-circle me-1" style="color: #ffd700;"></i>
+                                                    <strong style="color: #ffd700;">Reden voor annulering:</strong><br>
+                                                    <span style="color: white;"><?php echo htmlspecialchars($reservation['cancellation_reason']); ?></span>
                                                 </small>
                                             </div>
                                         </div>
                                     <?php endif; ?>
                                     
-                                    <div class="text-muted small mb-3">
+                                    <div class="small mb-3" style="color: #ffd700; opacity: 0.8;">
+                                        <i class="fas fa-calendar-plus me-1"></i>
                                         Aangemaakt: <?php echo date('d-m-Y H:i', strtotime($reservation['created_at'])); ?>
                                     </div>
                                     
                                     <?php if ($reservation['status'] !== 'cancelled'): ?>
-                                        
-                                        <small class="text-muted d-block text-center">
+                                        <small class="d-block text-center" style="color: #ffd700; opacity: 0.8;">
+                                            <i class="fas fa-check-circle me-1"></i>
                                             Afspraak bevestigd
                                         </small>
                                     <?php endif; ?>

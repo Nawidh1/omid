@@ -468,6 +468,9 @@ function generateLoyaltyCoupon($user_id, $visits_required) {
             $expires_at
         ]);
         
+        // Send email notification about the new coupon
+        sendCouponNotificationEmail($user_email, $coupon_code, $visits_required);
+        
         return $coupon_code;
     } catch (PDOException $e) {
         error_log("Error generating loyalty coupon: " . $e->getMessage());
@@ -597,6 +600,97 @@ function getUserLoyaltyProgress($user_id) {
             'current_cycle' => 0,
             'is_milestone_reached' => false
         ];
+    }
+}
+
+function sendCouponNotificationEmail($email, $coupon_code, $visits_required) {
+    try {
+        require_once 'PHPMailer/src/PHPMailer.php';
+        require_once 'PHPMailer/src/SMTP.php';
+        require_once 'PHPMailer/src/Exception.php';
+        
+        $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+        
+        // Server settings
+        $mail->isSMTP();
+        $mail->Host = 'smtp.gmail.com';
+        $mail->SMTPAuth = true;
+        $mail->Username = 'your-email@gmail.com'; // Replace with your email
+        $mail->Password = 'your-app-password'; // Replace with your app password
+        $mail->SMTPSecure = PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port = 587;
+        
+        // Recipients
+        $mail->setFrom('noreply@kapperomid.nl', 'KapperOmid');
+        $mail->addAddress($email);
+        
+        // Content
+        $mail->isHTML(true);
+        $mail->Subject = '🎉 Gratis Knipbeurt Coupon - KapperOmid';
+        
+        $mail->Body = "
+        <html>
+        <head>
+            <style>
+                body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+                .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+                .header { background: linear-gradient(135deg, #ffd700, #b8860b); color: white; padding: 20px; text-align: center; border-radius: 10px 10px 0 0; }
+                .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 10px 10px; }
+                .coupon-code { background: #007bff; color: white; padding: 15px; text-align: center; font-size: 24px; font-weight: bold; border-radius: 8px; margin: 20px 0; font-family: monospace; }
+                .highlight { background: #fff3cd; padding: 15px; border-left: 4px solid #ffc107; margin: 20px 0; }
+                .footer { text-align: center; margin-top: 30px; color: #666; font-size: 14px; }
+            </style>
+        </head>
+        <body>
+            <div class='container'>
+                <div class='header'>
+                    <h1>🎉 Gefeliciteerd!</h1>
+                    <p>U heeft een gratis knipbeurt verdiend!</p>
+                </div>
+                <div class='content'>
+                    <h2>Uw Loyaliteitscoupon</h2>
+                    <p>Hartelijk dank voor uw loyaliteit! Na <strong>$visits_required bezoeken</strong> heeft u een gratis knipbeurt verdiend.</p>
+                    
+                    <div class='coupon-code'>
+                        $coupon_code
+                    </div>
+                    
+                    <div class='highlight'>
+                        <h3>📋 Hoe te gebruiken:</h3>
+                        <ol>
+                            <li>Ga naar onze website en maak een nieuwe afspraak</li>
+                            <li>Voer uw couponcode in tijdens het boeken</li>
+                            <li>Geniet van uw gratis knipbeurt!</li>
+                        </ol>
+                    </div>
+                    
+                    <p><strong>Belangrijke informatie:</strong></p>
+                    <ul>
+                        <li>✅ Deze coupon is 6 maanden geldig</li>
+                        <li>✅ Geldig voor 1 gratis knipbeurt</li>
+                        <li>✅ Niet overdraagbaar aan anderen</li>
+                        <li>✅ Kan niet worden gecombineerd met andere aanbiedingen</li>
+                    </ul>
+                    
+                    <p style='text-align: center; margin-top: 30px;'>
+                        <a href='http://localhost/omid/reservation.php' style='background: #007bff; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;'>
+                            Maak Nu Een Afspraak
+                        </a>
+                    </p>
+                </div>
+                <div class='footer'>
+                    <p>KapperOmid - Professionele Herenkapsels</p>
+                    <p>Voor vragen kunt u contact met ons opnemen</p>
+                </div>
+            </div>
+        </body>
+        </html>";
+        
+        $mail->send();
+        return true;
+    } catch (Exception $e) {
+        error_log("Error sending coupon email: " . $e->getMessage());
+        return false;
     }
 }
 ?>

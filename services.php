@@ -55,7 +55,7 @@ try {
             <?php else: ?>
                 <?php foreach ($services as $service): ?>
                     <div class="service-card">
-                        <img src="<?php echo !empty($service['image_url']) ? htmlspecialchars($service['image_url']) : 'images/hero.jpg'; ?>" 
+                        <img src="<?php echo !empty($service['image_url']) ? htmlspecialchars($service['image_url']) : 'images/hero.JPG'; ?>" 
                              alt="<?php echo htmlspecialchars($service['name']); ?>" class="service-image">
                         <div class="service-content">
                             <div class="service-header">

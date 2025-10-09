@@ -43,6 +43,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $user_id = $_SESSION['user_id'];
         }
         
+        // Validate and process coupon code if provided
+        $coupon_discount = 0;
+        $coupon_id = null;
+        if (!empty($voucherCodeInput) && $user_id) {
+            $coupon_validation = validateCouponCode($voucherCodeInput, $user_id);
+            if ($coupon_validation['valid']) {
+                $coupon = $coupon_validation['coupon'];
+                $coupon_discount = $coupon['discount_percentage'];
+                $coupon_id = $coupon['id'];
+            } else {
+                throw new Exception($coupon_validation['message']);
+            }
+        }
+        
         // Insert reservation
         $stmt = $pdo->prepare("INSERT INTO reservations (user_id, name, email, phone, service, date, time, notes) 
                                VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
@@ -265,6 +279,12 @@ Thank you for choosing our services! We look forward to seeing you.";
             
             // Record the visit
             recordUserVisit($user_id, $reservation_id, $service, $service_price);
+        }
+        
+        // Mark coupon as redeemed if used
+        if ($coupon_id) {
+            $stmt = $pdo->prepare("UPDATE vouchers SET redeemed_at = NOW(), redeemed_reservation_id = ? WHERE id = ?");
+            $stmt->execute([$reservation_id, $coupon_id]);
         }
         
         // Commit transaction

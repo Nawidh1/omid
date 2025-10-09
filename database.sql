@@ -27,7 +27,7 @@ CREATE TABLE time_slots (
     date DATE NOT NULL,
     time TIME NOT NULL,
     is_booked BOOLEAN DEFAULT 0,
-    reservation_id INT,
+    reservation_id INT,{82D854B2-F913-4EF3-BBF3-67004B9FF495}.png{82D854B2-F913-4EF3-BBF3-67004B9FF495}.png
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE KEY unique_datetime (date, time)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci; 
@@ -62,10 +62,10 @@ DROP TABLE IF EXISTS staff;
 
 -- Insert sample services
 INSERT INTO services (name, description, price, duration, image_url) VALUES
-('Haircut', 'Professional haircut service tailored to your style preferences', 25.00, 30, 'images/haircut.jpg'),
-('Hair Coloring', 'Full hair coloring service with premium products', 60.00, 90, 'images/coloring.jpg'),
-('Hair Styling', 'Professional styling for any occasion', 40.00, 45, 'images/styling.jpg'),
-('Hair Treatment', 'Revitalizing treatments for healthy, beautiful hair', 45.00, 60, 'images/treatment.jpg');
+('Haircut', 'Professional haircut service tailored to your style preferences', 25.00, 30, 'images/diensten.jpeg'),
+('Hair Coloring', 'Full hair coloring service with premium products', 60.00, 90, 'images/diensten.jpeg'),
+('Hair Styling', 'Professional styling for any occasion', 40.00, 45, 'images/diensten.jpeg'),
+('Hair Treatment', 'Revitalizing treatments for healthy, beautiful hair', 45.00, 60, 'images/diensten.jpeg');
 
 -- Staff data removed - owner works alone
 
@@ -104,23 +104,32 @@ CREATE TABLE IF NOT EXISTS users (
     INDEX idx_users_email (email),
     INDEX idx_users_role (role)
 );
-
 -- Insert default admin user (password: admin123)
 INSERT INTO users (email, password, first_name, last_name, role) VALUES
 ('admin@kapsalon.nl', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin', 'User', 'admin');
 
--- Update existing vouchers table to support loyalty system
-ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS user_id INT NULL AFTER id;
-ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS discount_percentage DECIMAL(5,2) DEFAULT 100.00 AFTER code;
-ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS minimum_amount DECIMAL(10,2) DEFAULT 0.00 AFTER discount_percentage;
-ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP NULL AFTER issued_at;
-ALTER TABLE vouchers ADD COLUMN IF NOT EXISTS is_active BOOLEAN DEFAULT 1 AFTER expires_at;
-
--- Add foreign key constraint if it doesn't exist
-ALTER TABLE vouchers ADD CONSTRAINT IF NOT EXISTS fk_vouchers_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
-ALTER TABLE vouchers ADD INDEX IF NOT EXISTS idx_vouchers_user_id (user_id);
+-- Create vouchers table for loyalty system
+CREATE TABLE IF NOT EXISTS vouchers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NULL,
+    email VARCHAR(100) NOT NULL,
+    code VARCHAR(32) NOT NULL UNIQUE,
+    issued_for_count INT NOT NULL,
+    discount_percentage DECIMAL(5,2) DEFAULT 100.00,
+    minimum_amount DECIMAL(10,2) DEFAULT 0.00,
+    issued_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMP NULL,
+    is_active BOOLEAN DEFAULT 1,
+    redeemed_at TIMESTAMP NULL,
+    redeemed_reservation_id INT NULL,
+    INDEX idx_vouchers_email (email),
+    INDEX idx_vouchers_redeemed (redeemed_at),
+    INDEX idx_vouchers_user_id (user_id),
+    CONSTRAINT fk_vouchers_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
 
 -- Update reservations table to link with users
 ALTER TABLE reservations ADD COLUMN IF NOT EXISTS user_id INT NULL AFTER id;
 ALTER TABLE reservations ADD CONSTRAINT IF NOT EXISTS fk_reservations_user_id FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL;
 ALTER TABLE reservations ADD INDEX IF NOT EXISTS idx_reservations_user_id (user_id);
+

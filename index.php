@@ -8,13 +8,13 @@ require_once 'includes/header.php';
     <div class="hero-content">
         <div class="container text-center">
             <div class="row justify-content-center">
-                <div class="col-lg-8 animate-fade-in">
-                    <div class="hero-logo mb-4">
+                <div class="col-lg-8">
+                    <div class="hero-logo mb-4 animate-scale-in">
                         <img src="images/omid.jpeg" alt="KapperOmid Logo" class="hero-logo-img">
                     </div>
-                    <div class="hero-group">
+                    <div class="hero-group animate-fade-in animate-delay-1">
                         <h2 class="slogan-text mb-3">Kapper Omid zit je altijd goed</h2>
-                        <div class="hero-buttons d-flex justify-content-center">
+                        <div class="hero-buttons d-flex justify-content-center animate-slide-left animate-delay-2">
                             <a href="reservation.php" class="btn btn-primary btn-sm px-3 py-1 mx-2">
                                 <i class="fas fa-calendar-alt me-1"></i><?php echo t('hero_book'); ?>
                             </a>
@@ -39,7 +39,7 @@ require_once 'includes/header.php';
             <p class="section-subtitle mx-auto"><?php echo t('why_subtitle'); ?></p>
         </div>
         <div class="row g-4 justify-content-center">
-            <div class="col-md-4 animate-fade-in" style="animation-delay: 0.2s;">
+            <div class="col-md-4 animate-on-scroll animate-stagger-1">
                 <div class="feature-card text-center">
                     <div class="feature-icon">
                         <i class="fas fa-cut fa-3x"></i>
@@ -48,7 +48,7 @@ require_once 'includes/header.php';
                     <p><?php echo t('feat1_desc'); ?></p>
                 </div>
             </div>
-            <div class="col-md-4 animate-fade-in" style="animation-delay: 0.4s;">
+            <div class="col-md-4 animate-on-scroll animate-stagger-2">
                 <div class="feature-card text-center">
                     <div class="feature-icon">
                         <i class="fas fa-spa fa-3x"></i>
@@ -57,7 +57,7 @@ require_once 'includes/header.php';
                     <p><?php echo t('feat2_desc'); ?></p>
                 </div>
             </div>
-            <div class="col-md-4 animate-fade-in" style="animation-delay: 0.6s;">
+            <div class="col-md-4 animate-on-scroll animate-stagger-3">
                 <div class="feature-card text-center">
                     <div class="feature-icon">
                         <i class="fas fa-clock fa-3x"></i>

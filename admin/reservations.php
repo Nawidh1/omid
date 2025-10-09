@@ -242,7 +242,7 @@ try {
                                                             </button>
                                                         </form>
                                                         <button type="button" onclick="showCancelForm(<?php echo $reservation['id']; ?>)" 
-                                                                class="btn btn-sm"
+                                                                class="btn btn-sm w-100"
                                                                 style="font-size: 11px; padding: 4px 8px; color: white; background: <?php echo $reservation['status'] === 'cancelled' ? '#dc3545' : '#6c757d'; ?>; border: 1px solid <?php echo $reservation['status'] === 'cancelled' ? '#dc3545' : '#6c757d'; ?>;">
                                                             <i class="fas fa-times"></i> Annuleren
                                                         </button>

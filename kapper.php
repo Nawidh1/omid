@@ -1,47 +1,65 @@
 <?php
-$page_title = 'Over mij';
+$page_title = 'Over Mij';
 $current_page = 'about_stylist';
 require_once 'includes/header.php';
 ?>
 
-<div class="container py-5">
-    <div class="row justify-content-center align-items-start g-4">
-        <div class="col-lg-5">
-            <div class="card shadow-sm border-0">
-                <img src="images/omid.jpeg" class="card-img-top" alt="Omid">
-                <div class="card-body">
-                    <h1 class="h3 mb-2">Omid</h1>
-                    <div class="text-primary mb-3">Eigenaar • Kapper</div>
-                    <p class="text-muted mb-0">Met passie voor het vak en oog voor detail help ik je aan een frisse, zelfverzekerde look. Ik neem de tijd om te luisteren naar je wensen en geef eerlijk advies dat bij jou past.</p>
+<!-- About Section -->
+<section class="about-section py-5">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title">Over Mij</h2>
+                <div class="about-intro">
+                    <p class="about-description highlight-text">
+                        Mijn naam is <strong>Omid</strong> en ik ben de trotse eigenaar van <span class="brand-name">KapperOmid</span>. 
+                        Al meer dan <span class="experience-highlight">15 jaar</span> help ik mannen om er op hun best uit te zien 
+                        met professionele kapsels.
+                    </p>
+                </div>
+                
+                <div class="about-philosophy">
+                    <p class="about-description">
+                        Bij <span class="brand-name">KapperOmid</span> geloof ik dat <em>elke klant uniek is</em>. 
+                        Daarom neem ik de tijd om naar jouw wensen te luisteren en een kapsel te creëren 
+                        dat perfect bij jouw stijl past.
+                    </p>
                 </div>
             </div>
-        </div>
-        <div class="col-lg-7">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h2 class="h4">Specialisaties</h2>
-                    <ul class="mt-2 mb-4">
-                        <li>Heren knippen en moderne fades</li>
-                        <li>Baardtrim en contouren</li>
-                        <li>Styling en haarverzorgingstips</li>
-                    </ul>
-
-                    <h2 class="h4">Werkwijze</h2>
-                    <p class="text-muted">Elke afspraak begint met een korte consultatie: jouw stijl, haarstructuur en gezichtsvorm bepalen het resultaat. Daarna zorg ik voor een nauwkeurige knipbeurt en styling zodat je met een topgevoel de deur uitgaat.</p>
-
-                    <div class="bg-light rounded p-3 mb-4">
-                        <div class="small text-muted"><i class="fas fa-info-circle me-2"></i>Tip</div>
-                        <div>Boek tijdig voor drukke momenten (don/vrij/za). Kies eventueel voor een notitie bij je afspraak.</div>
+            <div class="about-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-cut"></i>
                     </div>
-
-                    <a href="reservation.php?service=haircut" class="btn btn-primary">
-                        <i class="fas fa-calendar-plus me-2"></i>Afspraak maken
-                    </a>
+                    <div class="feature-content">
+                        <h3>Heren Knippen</h3>
+                        <p>Moderne fades en klassieke kapsels</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Baardtrim</h3>
+                        <p>Professionele baardverzorging</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Styling & Advies</h3>
+                        <p>Persoonlijk advies voor jouw stijl</p>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 
 <?php require_once 'includes/footer.php'; ?>
 
