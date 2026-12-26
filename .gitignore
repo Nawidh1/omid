@@ -7,11 +7,6 @@ Thumbs.db
 .idea/
 *.code-workspace
 
-# PHP
-vendor/
-composer.phar
-composer.lock
-
 # Logs & cache
 *.log
 *.cache
@@ -19,13 +14,16 @@ cache/
 storage/
 session/
 
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+
 # Env/config
 .env
 .env.*
-.phpunit.result.cache
-
-# Node (if any)
-node_modules/
+!.env.example
 
 # Misc
 *.bak

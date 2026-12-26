@@ -1,0 +1,533 @@
+/* Contact page — darker gold accents (not bright yellow) */
+:root {
+    --contact-gold: #b8860b;
+    --contact-gold-mid: #a67c00;
+    --contact-gold-deep: #8b6914;
+    --contact-gold-soft: rgba(184, 134, 11, 0.12);
+    --contact-gold-border: rgba(184, 134, 11, 0.35);
+}
+
+/* Modern Form Container - Same as reservation page */
+.modern-form-container {
+    background: linear-gradient(145deg, var(--bg-surface), var(--bg-light));
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 760px;
+    box-shadow: 
+        0 20px 40px rgba(59, 130, 246, 0.08),
+        0 10px 20px rgba(59, 130, 246, 0.05),
+        inset 0 0 0 1px rgba(59, 130, 246, 0.1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.modern-form-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--contact-gold-deep), var(--contact-gold), var(--contact-gold-deep));
+    border-radius: 20px 20px 0 0;
+}
+
+/* Modern Form Controls - Same as reservation page */
+.modern-form-control {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.95rem;
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--bg-surface);
+    transition: all 0.3s ease;
+    color: #1e293b;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.modern-form-control:hover {
+    border-color: var(--contact-gold-border);
+    background: var(--bg-surface);
+}
+
+.modern-form-control:focus {
+    outline: none;
+    border-color: var(--contact-gold);
+    background: var(--bg-surface) !important;
+    color: #1e293b !important;
+    box-shadow: 
+        0 0 0 4px rgba(184, 134, 11, 0.15),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+}
+
+.modern-form-label {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.modern-form-group {
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.modern-form-group:hover .modern-form-label {
+    color: var(--contact-gold-deep);
+}
+
+textarea.modern-form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Modern Button - Same as reservation page */
+.modern-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 1.5rem;
+    background: linear-gradient(135deg, var(--contact-gold) 0%, var(--contact-gold-deep) 100%);
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(139, 105, 20, 0.25);
+}
+
+.modern-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--contact-gold-mid), var(--contact-gold));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modern-button:hover {
+    background: linear-gradient(135deg, var(--contact-gold-mid) 0%, var(--contact-gold) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 105, 20, 0.35);
+}
+
+.modern-button:hover::before {
+    opacity: 1;
+}
+
+.modern-button span {
+    position: relative;
+    z-index: 1;
+}
+
+.modern-button i {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.modern-button:hover i {
+    transform: translateX(4px);
+}
+
+/* Modern Alerts - Same as reservation page */
+.modern-alert {
+    border-radius: 16px;
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.modern-alert-success {
+    background: rgba(255, 107, 53, 0.1);
+    border-color: rgba(255, 107, 53, 0.2);
+    color: #000000;
+}
+
+.modern-alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.2);
+    color: #991b1b;
+}
+
+/* Modern Contact Info Styling */
+.modern-section-title {
+    font-weight: 700;
+    color: #1e293b;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: #1e293b;
+}
+
+.modern-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--contact-gold-deep), var(--contact-gold));
+    border-radius: 2px;
+}
+
+.modern-icon-circle {
+    width: 48px;
+    height: 48px;
+    background: var(--contact-gold-soft);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid var(--contact-gold-border);
+}
+
+.modern-icon-circle i {
+    color: var(--contact-gold-deep);
+    font-size: 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.contact-info-item:hover .modern-icon-circle {
+    background: linear-gradient(135deg, var(--contact-gold-deep), var(--contact-gold));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 105, 20, 0.25);
+    border-color: transparent;
+}
+
+.contact-info-item:hover .modern-icon-circle i {
+    color: white;
+    transform: scale(1.1);
+}
+
+.modern-info-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    transition: all 0.3s ease;
+}
+
+.modern-info-text {
+    color: #64748b;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+}
+
+.contact-info-item:hover .modern-info-title {
+    color: var(--contact-gold-deep);
+}
+
+.contact-info-item:hover .modern-info-text {
+    color: #475569;
+}
+
+/* Contact hero base */
+.contact-hero {
+    background: var(--bg-surface);
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+    overflow: hidden;
+}
+
+.contact-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.03) 0%, transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(255, 107, 53, 0.03) 0%, transparent 25%);
+    z-index: 0;
+}
+
+.contact-hero::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.05) 0%, rgba(0, 0, 0, 0.05) 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0% 100%);
+    z-index: -1;
+}
+
+.contact-card {
+    background: var(--bg-surface);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    box-shadow: 
+        0 4px 6px rgba(255, 107, 53, 0.05),
+        0 10px 15px rgba(255, 107, 53, 0.1);
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 20px 40px rgba(59, 130, 246, 0.1),
+        0 8px 16px rgba(59, 130, 246, 0.05);
+}
+
+
+.text-gradient {
+    background: linear-gradient(135deg, #1a1a1a, var(--contact-gold-deep));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.rounded-4 {
+    border-radius: 1rem;
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    border: 1px solid var(--border-soft);
+    transition: all 0.3s ease;
+}
+
+.contact-card { 
+    transition: all 0.3s ease; 
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 10px 20px rgba(29, 78, 216, 0.1),
+        0 4px 8px rgba(29, 78, 216, 0.05) !important;
+    background: var(--bg-warm);
+    border-color: var(--border-soft);
+}
+
+
+@media (max-width: 768px) {
+    .contact-hero { padding: 1.5rem 0; min-height: 180px; }
+    .display-5 { font-size: 1.75rem; }
+    
+    .modern-form-container {
+        padding: 1.5rem;
+        margin: 1rem;
+        max-width: calc(100% - 2rem);
+    }
+
+    .modern-form-control {
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+        width: 100%;
+        box-sizing: border-box;
+        background: var(--bg-surface) !important;
+        color: #1e293b !important;
+        border: 2px solid var(--border-soft) !important;
+    }
+
+    .modern-form-control:focus {
+        background: var(--bg-surface) !important;
+        color: #1e293b !important;
+        border-color: var(--contact-gold) !important;
+        box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.15) !important;
+    }
+
+    .modern-form-label {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+        color: #1e293b !important;
+    }
+
+    .modern-form-group {
+        margin-bottom: 1.25rem;
+    }
+
+    .modern-button {
+        padding: 0.9rem 1.25rem;
+        font-size: 0.9rem;
+    }
+
+    .contact-page .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .contact-page .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .contact-page .col-md-6,
+    .contact-page .col-lg-4 {
+        padding-left: 0;
+        padding-right: 0;
+        margin-bottom: 1rem;
+    }
+
+    .contact-info-item > div:last-child {
+        flex: 1;
+        min-width: 0;
+        word-break: break-word;
+    }
+}
+
+/* Contact page — side-by-side cards equal height */
+.contact-page .contact-cards-row {
+    align-items: stretch;
+}
+
+.contact-page .contact-cards-row > [class*='col-'] {
+    display: flex;
+}
+
+.contact-page .contact-cards-row .modern-form-container {
+    width: 100%;
+    max-width: none;
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Opening hours panel — shares .modern-form-container shell */
+.contact-page .modern-form-container.contact-hours-panel {
+    height: 100%;
+}
+
+.contact-hours-panel-top {
+    text-align: center;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(139, 105, 20, 0.12);
+}
+
+.contact-hours-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--contact-gold-deep), var(--contact-gold));
+    color: #fff;
+    font-size: 1.35rem;
+    box-shadow: 0 8px 24px rgba(139, 105, 20, 0.28);
+}
+
+.contact-hours-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 0.5rem;
+}
+
+.contact-hours-subtitle {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.contact-hours-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.75rem;
+    justify-content: space-between;
+}
+
+.contact-hours-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex: 1;
+    min-height: 3.25rem;
+    padding: 0.9rem 1rem;
+    background: var(--bg-surface);
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.contact-hours-row:hover {
+    border-color: var(--contact-gold-border);
+    box-shadow: 0 4px 16px rgba(139, 105, 20, 0.1);
+}
+
+.contact-hours-day {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.contact-hours-time {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--contact-gold-deep);
+    white-space: nowrap;
+}
+
+.contact-hours-row--closed .contact-hours-time {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+@media (max-width: 991px) {
+    .contact-page .contact-cards-row > [class*='col-'] {
+        display: block;
+    }
+
+    .contact-page .modern-form-container.contact-hours-panel {
+        max-width: 420px;
+        margin: 2rem auto 0.5rem;
+    }
+
+    .contact-hours-list {
+        flex: none;
+        justify-content: flex-start;
+    }
+
+    .contact-hours-row {
+        flex: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-hours-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+    }
+
+    .contact-hours-time {
+        white-space: normal;
+    }
+}
+
+/* Backdrop blur utility */
+.backdrop-blur { background: var(--bg-surface); backdrop-filter: none; border: 1px solid var(--border-soft); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1); }

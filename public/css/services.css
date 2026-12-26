@@ -1,0 +1,365 @@
+/* Diensten page — scoped to .services-page to avoid global style.css conflicts */
+
+.services-page {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-light, #dde2e8);
+    color: #1e293b;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.services-page .hero-section {
+    background: linear-gradient(135deg, #1a1a1a 0%, #3d3d3d 45%, #b8860b 100%);
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-top: 0;
+    padding: 3rem 0 2.5rem;
+}
+
+.services-page .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.services-page .hero-text {
+    color: #fff;
+}
+
+.services-page .hero-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 215, 0, 0.45);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    color: #ffd700;
+}
+
+.services-page .hero-title {
+    font-size: clamp(1.75rem, 5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: none !important;
+}
+
+.services-page .hero-title strong {
+    font-weight: 700;
+    color: #ffd700 !important;
+    -webkit-text-fill-color: #ffd700 !important;
+}
+
+.services-page .hero-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 1.5rem;
+    line-height: 1.65;
+    max-width: 36rem;
+}
+
+.services-page .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #5c4a3a 0%, #4a3b30 100%);
+    color: #fff !important;
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(160, 137, 110, 0.45);
+    min-height: 48px;
+}
+
+.services-page .hero-cta:hover {
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.services-page .hero-image {
+    position: relative;
+}
+
+.services-page .hero-image img {
+    width: 100%;
+    height: clamp(220px, 40vw, 420px);
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    border: 2px solid rgba(255, 215, 0, 0.35);
+}
+
+.services-page .hero-image::before {
+    display: none;
+}
+
+/* Services list */
+.services-page .services-section {
+    padding: 3rem 0 4rem;
+    background: var(--bg-surface, #e4e9ef);
+}
+
+.services-page .services-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.services-page .section-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.services-page .section-title {
+    font-size: clamp(1.65rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #1e293b !important;
+    margin-bottom: 0.75rem;
+    background: none !important;
+    -webkit-text-fill-color: #1e293b !important;
+    display: block;
+}
+
+.services-page .section-title::after {
+    content: '';
+    display: block;
+    width: 64px;
+    height: 4px;
+    background: linear-gradient(90deg, #b8860b, #ffd700);
+    border-radius: 3px;
+    margin: 0.75rem auto 0;
+}
+
+.services-page .section-title strong {
+    font-weight: 700;
+    color: #b8860b !important;
+    -webkit-text-fill-color: #b8860b !important;
+}
+
+.services-page .section-subtitle {
+    font-size: 1rem;
+    color: #64748b;
+    max-width: 36rem;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.services-page .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+}
+
+.services-page .service-card {
+    background: #fff;
+    border: 1px solid var(--border-soft, #d4c4b0);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 6px 18px rgba(74, 59, 48, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.services-page .service-card:hover {
+    box-shadow: 0 10px 28px rgba(74, 59, 48, 0.1);
+    border-color: #d4c4b0;
+}
+
+.services-page .service-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.services-page .service-content {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.services-page .service-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.services-page .service-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #1a1a1a, #3d3d3d);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #ffd700;
+}
+
+.services-page .service-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    word-break: break-word;
+}
+
+.services-page .service-description {
+    color: #64748b;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-size: 0.9375rem;
+}
+
+.services-page .service-features {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.services-page .service-features li {
+    color: #64748b;
+    margin-bottom: 0.35rem;
+    padding-left: 1.1rem;
+    position: relative;
+    font-size: 0.875rem;
+}
+
+.services-page .service-features li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #b8860b;
+    font-weight: bold;
+}
+
+.services-page .service-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    margin-top: auto;
+    border-top: 1px solid var(--border-soft, #d4c4b0);
+    flex-wrap: wrap;
+}
+
+.services-page .service-price {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #5c4a3a;
+}
+
+.services-page .service-button {
+    background: linear-gradient(135deg, #5c4a3a 0%, #4a3b30 100%);
+    color: #fff !important;
+    border: none;
+    padding: 0.65rem 1.1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    white-space: nowrap;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.services-page .service-button:hover {
+    color: #fff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(74, 59, 48, 0.2);
+}
+
+.services-page .no-services {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid var(--border-soft, #d4c4b0);
+    color: #64748b;
+}
+
+.services-page .no-services i {
+    color: #d4c4b0;
+    margin-bottom: 1rem;
+}
+
+.services-page .no-services h3 {
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+@media (max-width: 991.98px) {
+    .services-page .hero-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .services-page .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .services-page .hero-image {
+        order: -1;
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .services-page .hero-section {
+        padding: 2rem 0 1.75rem;
+    }
+
+    .services-page .services-section {
+        padding: 2rem 0 3rem;
+    }
+
+    .services-page .services-container {
+        padding: 0 0.75rem;
+    }
+
+    .services-page .service-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .services-page .service-button {
+        width: 100%;
+    }
+
+    .services-page .hero-cta {
+        width: 100%;
+    }
+}

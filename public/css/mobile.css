@@ -1,0 +1,128 @@
+/* Mobile polish — loaded site-wide */
+
+.hero-cta-btn {
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (max-width: 575.98px) {
+  .hero-buttons {
+    width: 100%;
+    gap: 0.65rem !important;
+  }
+
+  .hero-buttons .hero-cta-btn,
+  .hero-buttons .btn {
+    width: 100%;
+    margin: 0 !important;
+    min-height: 48px;
+  }
+
+  .hero-group {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.75rem;
+  }
+
+  .styled-header {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+
+  .styled-title {
+    font-size: 1.75rem !important;
+    word-break: break-word;
+  }
+
+  .modern-form-container {
+    margin-left: 0.75rem !important;
+    margin-right: 0.75rem !important;
+    padding: 1.25rem !important;
+  }
+
+  .modern-button {
+    min-height: 48px;
+    font-size: 0.9375rem;
+  }
+
+  .modern-form-control,
+  .form-control {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  textarea.modern-form-control,
+  textarea.form-control {
+    min-height: 120px;
+  }
+
+  .auth-container {
+    padding: 1rem !important;
+    min-height: auto !important;
+  }
+
+  .auth-card {
+    padding: 1.5rem !important;
+    border-radius: 14px !important;
+  }
+
+  .auth-tab {
+    min-height: 44px;
+    font-size: 0.9rem;
+  }
+
+  .account-btn-primary,
+  .account-btn-secondary {
+    min-height: 44px;
+  }
+
+  .navbar .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .features-section {
+    margin-top: 0;
+    padding-top: 3rem;
+  }
+
+  .hours-card {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  .testimonial-card,
+  .feature-card {
+    margin-left: 0.25rem;
+    margin-right: 0.25rem;
+  }
+}
+
+/* Prevent horizontal scroll from wide tables on admin dashboard public pages */
+.table-responsive {
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 575.98px) {
+  body.admin-page .admin-data-card-actions .d-flex {
+    flex-direction: column;
+  }
+
+  body.admin-page .admin-data-card-actions .admin-action-btn,
+  body.admin-page .admin-data-card-actions .gallery-upload-submit,
+  body.admin-page .cancellation-reason-actions button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  body.admin-page .admin-filter-bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}

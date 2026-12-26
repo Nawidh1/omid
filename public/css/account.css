@@ -1,0 +1,537 @@
+/* Customer account pages — Profiel, Afspraken, Coupons */
+
+:root {
+  --account-brown-700: #5c4a3a;
+  --account-brown-800: #4a3b30;
+  --account-brown-500: #a0896e;
+}
+
+.account-page {
+  padding-bottom: 3rem;
+}
+
+.account-hero {
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-warm) 100%);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.25);
+  padding: 2.5rem 0 2rem;
+  text-align: center;
+}
+
+.account-hero-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #3d3d3d 100%);
+  color: #ffd700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.account-hero-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  background: linear-gradient(135deg, #000000, #b8860b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.account-hero-description {
+  color: #64748b;
+  font-size: 1rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+
+.account-body {
+  margin-top: -1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 0.75rem;
+  box-shadow: 0 8px 24px rgba(74, 59, 48, 0.06);
+}
+
+.account-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  color: #1e293b;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.account-nav-link i {
+  width: 1.25rem;
+  text-align: center;
+  color: #a0896e;
+  font-size: 0.95rem;
+}
+
+.account-nav-link:hover {
+  background: var(--bg-warm);
+  color: #1e293b;
+}
+
+.account-nav-link.is-active {
+  background: var(--bg-warm-deep);
+  color: #1e293b;
+  box-shadow: none;
+}
+
+.account-nav-link.is-active i {
+  color: #a0896e;
+}
+
+.account-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px rgba(74, 59, 48, 0.06);
+  min-height: 280px;
+}
+
+.account-section-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.account-section-title i {
+  color: #a0896e;
+  font-size: 0.875rem;
+}
+
+.account-form-section-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a0896e;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.account-field-label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #5c4a3a;
+  margin-bottom: 0.4rem;
+}
+
+.account-panel .form-control {
+  border: 1px solid #d4c4b0;
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9375rem;
+  background: #fff;
+  color: #1e293b;
+}
+
+.account-panel .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.account-panel .form-control:focus {
+  border-color: #a0896e;
+  box-shadow: 0 0 0 3px rgba(160, 137, 110, 0.15);
+}
+
+.account-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  border: 1px solid rgba(160, 137, 110, 0.35);
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--account-brown-700) 0%, var(--account-brown-800) 100%);
+  color: #fff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(74, 59, 48, 0.18);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.account-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #6b5644 0%, var(--account-brown-700) 100%);
+  border-color: var(--account-brown-500);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(74, 59, 48, 0.22);
+}
+
+.account-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.account-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid #d4c4b0;
+  border-radius: 10px;
+  background: var(--bg-warm);
+  color: #5c4a3a;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.account-btn-secondary:hover:not(:disabled) {
+  background: #e8dfd3;
+}
+
+.account-feedback-success {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.account-feedback-error {
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #991b1b;
+  font-size: 0.9375rem;
+}
+
+.account-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: #64748b;
+}
+
+.account-empty i {
+  font-size: 2.5rem;
+  color: #d4c4b0;
+  margin-bottom: 0.75rem;
+}
+
+.account-empty p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+/* Shared content cards (afspraken, coupons, loyalty) */
+.account-content-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(145deg, #fff, var(--bg-warm));
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.account-content-card:hover {
+  border-color: #d4c4b0;
+  box-shadow: 0 6px 18px rgba(74, 59, 48, 0.08);
+}
+
+.account-content-card--highlight {
+  margin-bottom: 1.5rem;
+}
+
+.account-content-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.account-content-card-title i {
+  color: #a0896e;
+}
+
+.account-content-card-text {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0 0 1rem;
+}
+
+.account-progress-track {
+  height: 10px;
+  background: var(--bg-warm-deep);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.account-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #c9a227, #ffd700);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Reservation cards */
+.account-reservation-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(145deg, #fff, var(--bg-warm));
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.account-reservation-card:hover {
+  border-color: #d4c4b0;
+  box-shadow: 0 6px 18px rgba(74, 59, 48, 0.08);
+}
+
+.account-reservation-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.account-reservation-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.2rem;
+}
+
+.account-reservation-meta {
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+.account-reservation-cancel-reason {
+  font-size: 0.8125rem;
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+}
+
+.account-reservation-cancel-btn {
+  margin-top: 0.5rem;
+}
+
+.account-reservation-cancel-form {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.cancellation-reason-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cancellation-reason-input {
+  resize: vertical;
+  min-height: 4.5rem;
+  background: #fff !important;
+  color: #1e293b !important;
+  border: 1px solid #d4c4b0 !important;
+}
+
+.cancellation-reason-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+.cancellation-reason-input:focus {
+  border-color: #a0896e !important;
+  box-shadow: 0 0 0 3px rgba(160, 137, 110, 0.15) !important;
+  color: #1e293b !important;
+  background: #fff !important;
+}
+
+.cancellation-reason-error {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: #991b1b;
+}
+
+.cancellation-reason-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.account-status-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.account-status-badge--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.account-status-badge--confirmed {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.account-status-badge--cancelled {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+/* Coupon cards */
+.account-coupon-card {
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(145deg, #fff, var(--bg-warm));
+  height: 100%;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.account-coupon-card:hover {
+  border-color: #d4c4b0;
+  box-shadow: 0 6px 18px rgba(74, 59, 48, 0.08);
+}
+
+.account-coupon-code {
+  display: inline-block;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #1e293b;
+  background: var(--bg-warm);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 0.65rem;
+}
+
+.account-coupon-discount {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #5c4a3a;
+  margin: 0 0 0.35rem;
+}
+
+.account-coupon-status {
+  font-size: 0.8125rem;
+  color: #64748b;
+}
+
+@media (max-width: 991.98px) {
+  .account-body {
+    margin-top: 0;
+  }
+
+  .account-hero {
+    padding: 1.75rem 1rem 1.25rem;
+  }
+
+  .account-hero-description {
+    padding: 0 0.5rem;
+  }
+
+  .account-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.5rem;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+  }
+
+  .account-nav-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    font-size: 0.8125rem;
+    min-height: 44px;
+  }
+
+  .account-panel {
+    padding: 1.15rem;
+  }
+
+  .account-reservation-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .account-status-badge {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .cancellation-reason-actions {
+    flex-direction: column;
+  }
+
+  .cancellation-reason-actions .account-btn-primary,
+  .cancellation-reason-actions .account-btn-secondary {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .account-hero-title {
+    font-size: 1.45rem;
+  }
+
+  .account-page .container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .account-nav-link span {
+    display: inline;
+  }
+}
